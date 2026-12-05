@@ -1688,7 +1688,7 @@ window.gsShare=function(){try{
 })();
 </script>
 <script>
-/* ===== City "stereotype fees": a small extra charge ($1-$5) on every landing, even on your own city ===== */
+/* ===== City "stereotype fees": a small extra charge ($1-$5) paid ONLY by the player who owns that city when they land on it. Visitors pay nothing. ===== */
 (function(){
 const FEES={
  'Chittagong':['🚢','got stuck in port traffic',2],'Dhaka':['🛺','sat in rickshaw gridlock',3],
@@ -1700,9 +1700,9 @@ const FEES={
  'Brisbane':['🐸','was invaded by cane toads',2],'Sydney':['⛵','paid the harbour-view tax',5],'Melbourne':['☕','needed a flat white fix',3],
  'Los Angeles':['🚗','sat in freeway gridlock',4],'New York':['🚕','took a cab after a subway delay',5]};
 const o=window.land;if(typeof o!=='function')return;
-window.land=function(){const p=cp(),pos=p.pos,r=o.apply(this,arguments);
+window.land=function(){const p=cp(),pos=p.pos,cur=G.cur,r=o.apply(this,arguments);
  try{const s=S[pos],f=s&&s.t=='p'&&FEES[s.n];
-  if(f&&p.pos===pos&&!p.out){const a=Math.min(5,f[2]);L(f[0]+' '+p.n+' '+f[1]+': '+F(a));pay(p,a)}}catch(e){console.error(e)}
+  if(f&&p.pos===pos&&!p.out&&G.own[pos]===cur){const a=Math.min(5,f[2]);L(f[0]+' '+p.n+' '+f[1]+': '+F(a));pay(p,a)}}catch(e){console.error(e)}
  return r};
 })();
 </script>
@@ -1973,8 +1973,8 @@ function flyDo(n){flyNo();if(!flyOk()||(ROOM&&ME!==G.cur))return;const x=flyList
 </script>
 <style>
 /* ===== calm board background: crisp edges, soft muted slate-teal, no glare ===== */
-html body #bw{background:linear-gradient(160deg,#27313d,#1e2630);border:1px solid #ffffff14;box-shadow:0 10px 30px #00000059,inset 0 1px 0 #ffffff0d}
-html body #c{background:radial-gradient(circle at 50% 42%,#32404d 0,#293541 62%,#232d38 100%);box-shadow:inset 0 0 0 1px #ffffff12,inset 0 0 36px #0000002e}
-html body #c::before{color:#dfe6d83d;text-shadow:0 1px 0 #00000026}
+html body #bw{background:linear-gradient(160deg,#352a52,#1e1630);border:1px solid #c4b0ff26;box-shadow:0 10px 30px #0a051466,inset 0 1px 0 #ddd0ff14}
+html body #c{background:#29203f;box-shadow:inset 0 0 0 1px #c4b0ff1f,inset 0 0 40px #0a051430}
+html body #c::before{color:#dcd2ff40;text-shadow:0 1px 0 #00000030}
 </style>
 </body></html>
