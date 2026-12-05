@@ -1971,4 +1971,10 @@ function flyDo(n){flyNo();if(!flyOk()||(ROOM&&ME!==G.cur))return;const x=flyList
 {const st=document.createElement('style');st.textContent=`#fly{position:fixed;inset:0;background:#000a;display:flex;overflow:auto;padding:10px;z-index:69;direction:ltr}#fly>.pzb{margin:auto;width:min(100%,340px);box-sizing:border-box}
 .flyl{max-height:60vh;overflow:auto}.flyb{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin:5px 0;padding:8px 12px;border:1px solid #ffffff22;border-radius:10px;background:#ffffff10;color:inherit;font:inherit;text-align:left;cursor:pointer}.flyb:disabled{opacity:.4;cursor:default}.flyb small{display:block;opacity:.7;font-size:11px}`;document.head.appendChild(st)}
 </script>
+<style>
+/* ===== calm board background: crisp edges, soft muted slate-teal, no glare ===== */
+html body #bw{background:linear-gradient(160deg,#27313d,#1e2630);border:1px solid #ffffff14;box-shadow:0 10px 30px #00000059,inset 0 1px 0 #ffffff0d}
+html body #c{background:radial-gradient(circle at 50% 42%,#32404d 0,#293541 62%,#232d38 100%);box-shadow:inset 0 0 0 1px #ffffff12,inset 0 0 36px #0000002e}
+html body #c::before{color:#dfe6d83d;text-shadow:0 1px 0 #00000026}
+</style>
 </body></html>
