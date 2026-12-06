@@ -1407,9 +1407,10 @@ function rpc(n,a,ex){if(!N.up||N.up.readyState!='open'){toast('Not connected to 
  const dom={};DOMK.forEach(k=>{const e=document.querySelector(k);if(e&&e.value!=null)dom[k]=String(e.value).slice(0,30)});
  N.up.send(JSON.stringify({t:'a',n,a,c:Object.assign({ts:TSEL,tv:TVSEL,dom},ex||{})}))}
 const W=(n,f)=>{const o=window[n];window[n]=function(){return guest()?(f?f.apply(this,arguments):rpc(n,[].slice.call(arguments))):o.apply(this,arguments)}};
-['buy','skip','next','jp','jc','hb','mort','auc','saGo','dmGo','dmAns','abid','whAns','whPick','whCancel','cnAns','cnCancel','dxUse','mmCreate','mmAns','mmPick','mmCancel'].forEach(n=>W(n));
-W('flyDo',function(n){flyNo();rpc('flyDo',[n])});
-W('mmClose',function(){const m=G.mm;if(m)MMH=m.id;draw();if(m&&m.ph=='end'&&ME===m.owner)rpc('mmClose',[])}); window.casDo=function(){return guest()?rpc('casDo',[].slice.call(arguments)):(window.casDoH?window.casDoH.apply(this,arguments):0)};
+['buy','skip','next','jp','jc','hb','mort','auc','saGo','dmGo','dmAns','abid','whAns','whPick','whCancel','cnAns','cnCancel','dxUse'].forEach(n=>W(n));
+window.lateWrap=function(){['mmCreate','mmAns','mmPick','mmCancel'].forEach(n=>W(n));W('flyDo',function(n){flyNo();rpc('flyDo',[n])});
+W('mmClose',function(){const m=G.mm;if(m)MMH=m.id;draw();if(m&&m.ph=='end'&&ME===m.owner)rpc('mmClose',[])})};
+window.casDo=function(){return guest()?rpc('casDo',[].slice.call(arguments)):(window.casDoH?window.casDoH.apply(this,arguments):0)};
 W('cnCreate',function(a){rpc('cnCreate',[a],{sel:PKM&&PKM.sel});PKM=null;pzMR()});
 W('cnClose',function(){const cn=G.cn;if(cn)CNH=cn.id;draw();if(cn&&cn.ph=='end'&&ME===cn.owner)rpc('cnClose',[])});
 W('roll',function(){if(G.dm&&G.dm.p.includes(ME)){DMH=null;dmUI();toast('Choose whether to pay the cost of living first');return}if(G.ph=='roll'&&ME===G.cur)diceWait();rpc('roll',[])});
@@ -2066,4 +2067,5 @@ html body #bw{background:linear-gradient(160deg,#352a52,#1e1630);border:1px soli
 html body #c{background:#29203f;box-shadow:inset 0 0 0 1px #c4b0ff1f,inset 0 0 40px #0a051430}
 html body #c::before{color:#dcd2ff40;text-shadow:0 1px 0 #00000030}
 </style>
+<script>/* these functions are defined in later scripts, so their guest wrappers are installed last */try{window.lateWrap()}catch(e){console.error(e)}</script>
 </body></html>
