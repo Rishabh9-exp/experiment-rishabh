@@ -9,7 +9,7 @@
 html,body{margin:0}body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;max-width:640px;margin:auto;padding:8px}
 #b{display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);aspect-ratio:1;background:var(--bd);border:2px solid var(--fg);direction:ltr}
 .sq{border:1px solid var(--line);background:var(--card);font-size:clamp(5px,1.7vw,10px);display:flex;flex-direction:column;overflow:hidden;line-height:1.15;text-align:center;min-width:0}
-#c{grid-area:2/2/12/12;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,5vw,30px);font-weight:700;direction:ltr;flex-direction:column}
+#c{grid-row:2/span var(--q,10);grid-column:2/span var(--q,10);display:flex;align-items:center;justify-content:center;font-size:clamp(14px,5vw,30px);font-weight:700;direction:ltr;flex-direction:column}
 .btn{font:inherit;padding:10px 14px;margin:4px 4px 0 0;border:0;border-radius:10px;background:var(--ac);color:#fff;cursor:pointer}
 .btn.g{background:var(--mut)}.btn.r{background:#dc2626}.btn:disabled{opacity:.4}
 .box{background:var(--card);border-radius:12px;padding:10px;margin-top:8px}
@@ -89,7 +89,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 70
 #ts{background:#1f3a55;border:1px solid #ffffff22;border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px #000a}
 #tip,#ip{background:#252c3a;color:#f0f8ff;border:1px solid #ffffff22;border-radius:14px}
 .tc .tb{height:4px;margin:6px auto;width:60%}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#ffffff2a;border-radius:8px}
-</style><style>#b{grid-template-columns:var(--t,1.45fr) repeat(10,1fr) var(--t,1.45fr);grid-template-rows:var(--t,1.45fr) repeat(10,1fr) var(--t,1.45fr);aspect-ratio:1}
+</style><style>#b{grid-template-columns:var(--t,1.45fr) repeat(var(--q,10),1fr) var(--t,1.45fr);grid-template-rows:var(--t,1.45fr) repeat(var(--q,10),1fr) var(--t,1.45fr);aspect-ratio:1}
 .sq{display:block;position:relative;container-type:size}
 .in{position:absolute;left:0;top:0;width:100cqw;height:100cqh;display:flex;flex-direction:column;overflow:visible;line-height:1.15;text-align:center;font-size:clamp(7px,14cqw,11px)}
 .sq.sdl .in{width:100cqh;height:100cqw;font-size:clamp(7px,14cqh,11px);transform-origin:0 0;transform:translate(0,100cqh) rotate(-90deg)}
@@ -100,7 +100,7 @@ body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1200px 70
 /* ===== Richup-style board ===== */
 html:root:root body{background:#161a22}
 #bw{font-family:Nunito,Inter,system-ui,sans-serif}
-#b{container-type:inline-size;background:none;border:0;box-shadow:none;border-radius:0;padding:0;gap:3px;grid-template-columns:var(--t) repeat(10,1fr) var(--t);grid-template-rows:var(--t) repeat(10,1fr) var(--t)}
+#b{container-type:inline-size;background:none;border:0;box-shadow:none;border-radius:0;padding:0;gap:3px;grid-template-columns:var(--t) repeat(var(--q,10),1fr) var(--t);grid-template-rows:var(--t) repeat(var(--q,10),1fr) var(--t)}
 .sq{background:none;border:0;border-radius:0;box-shadow:none;color:#fff;font-weight:700;overflow:visible}
 .sq .in{border-radius:.5em;font-size:clamp(6px,17cqw,15px);line-height:1.1;align-items:center;overflow:visible;text-align:center}
 .sq.sdl .in{width:100cqh;height:100cqw;font-size:clamp(6px,17cqh,15px);transform-origin:0 0;transform:translate(100cqw,0) rotate(90deg)}
@@ -300,16 +300,16 @@ function diceToss(a,b){clearTimeout(DWT);DFX={a,b,t0:performance.now()};dicePain
 /* guest: tumble right away after tapping Roll, until the host sends the result */
 function diceWait(){const e=$('#dc');if(!e||DFX)return;e.classList.add('rl');clearTimeout(DWT);DWT=setTimeout(()=>{const x=$('#dc');x&&x.classList.remove('rl')},5000)}
 let DK=0;const die=n=>{const fc=v=>`<div class=df>${[...Array(9)].map((_,i)=>`<i${PIP[v].includes(i)?' class=on':''}></i>`).join('')}</div>`,r=[1,2,3,4,5,6].filter(x=>x!=n&&x!=7-n),a=r[0],b=r.find(x=>x!=a&&x!=7-a),k=DK^=1,F={T:n,F:a,R:b,D:7-n,B:7-a,L:7-b};return `<div class="die k${k}"><div class=cube>${Object.keys(F).map(c=>`<div class="fc f${c}">${fc(F[c])}</div>`).join('')}</div></div>`};
-const T=1.5,BH=2*T+10,RY=n=>(n==1?T/2:n==12?T+10+T/2:T+(n-2)+.5)/BH*100;
+let Q=10,NS=44,JI=11,VI=22,GJ=33,MAPI=0;const T=1.5;let BH=2*T+10;const RY=n=>(n==1?T/2:n==Q+2?T+Q+T/2:T+(n-2)+.5)/BH*100;
 document.documentElement.style.setProperty('--t',T+'fr');
-const RC=i=>i<=11?[1,1+i]:i<22?[i-10,12]:i<=33?[12,34-i]:[45-i,1];
+const RC=i=>i<=JI?[1,1+i]:i<VI?[i-Q,JI+1]:i<=GJ?[JI+1,GJ+1-i]:[NS+1-i,1];
 const PW=c=>`<i class=gs></i><div class=hp><svg viewBox="-4.2 -4.2 108.4 108.4"><circle cx="50" cy="50" r="50" fill="${c}"/><path d="M62 1.5C50 25 46 38 50 50C54 62 56 75 62 98.5A50 50 0 1 1 62 1.5Z" fill="#000" opacity=".12"/><circle cx="28.5" cy="31.8" r="14" fill="#fff"/><circle cx="28.5" cy="69" r="14" fill="#fff"/><circle cx="22.9" cy="31.8" r="5" fill="#111"/><circle cx="22.9" cy="68.6" r="5" fill="#111"/></svg></div>`;
-const PAN=i=>i<=11?180:i<=21?270:i<=33?0:90;
+const PAN=i=>i<=JI?180:i<VI?270:i<=GJ?0:90;
 /* ===== Smooth token gliding: one requestAnimationFrame loop moves tokens with the GPU-friendly "translate" property ===== */
 const GL={};let GLR=0,TLW=0,TLH=0;
-function jRects(){const t=$('#tl'),c=document.querySelector('#b .sq[data-i="11"]'),j=c&&c.querySelector('.jb');if(!t||!c||!j)return null;const b=t.getBoundingClientRect();if(!b.width)return null;const P=r=>({x:(r.left-b.left)/b.width*100,y:(r.top-b.top)/b.height*100,w:r.width/b.width*100,h:r.height/b.height*100});return{c:P(c.getBoundingClientRect()),j:P(j.getBoundingClientRect())}}
+function jRects(){const t=$('#tl'),c=document.querySelector('#b .sq[data-i="'+JI+'"]'),j=c&&c.querySelector('.jb');if(!t||!c||!j)return null;const b=t.getBoundingClientRect();if(!b.width)return null;const P=r=>({x:(r.left-b.left)/b.width*100,y:(r.top-b.top)/b.height*100,w:r.width/b.width*100,h:r.height/b.height*100});return{c:P(c.getBoundingClientRect()),j:P(j.getBoundingClientRect())}}
 function jbUpd(){const T=$('#tl');if(!T)return;let o=$('#jbars');const R=jRects();if(!R||!G||!G.ps||!G.ps.length){o&&o.remove();return}if(!o){o=document.createElement('div');o.id='jbars';T.appendChild(o)}o.style.left=R.j.x+'%';o.style.top=R.j.y+'%';o.style.width=R.j.w+'%';o.style.height=R.j.h+'%'}
-function tkXY(pos,k,fin){if(pos==11){const q=G.ps[k],R=jRects();if(R){const{c,j}=R;if(q&&q.j)return[j.x+j.w*(k%2?.72:.28),j.y+j.h*(((k>>1)%2)?.8:.97)];const sx=(j.x+j.w+c.x+c.w)/2-(k>=3?c.w*.14:0);return[sx,c.y+c.h*[.5,.76,.98][k%3]]}}
+function tkXY(pos,k,fin){if(pos==JI){const q=G.ps[k],R=jRects();if(R){const{c,j}=R;if(q&&q.j)return[j.x+j.w*(k%2?.72:.28),j.y+j.h*(((k>>1)%2)?.8:.97)];const sx=(j.x+j.w+c.x+c.w)/2-(k>=3?c.w*.14:0);return[sx,c.y+c.h*[.5,.76,.98][k%3]]}}
  const m=sqC(pos);let cx,cy,u;if(m){cx=m[0];cy=m[1];u=Math.min(m[2],m[3])}else{const[r,c]=RC(pos);cx=RY(c);cy=RY(r);u=100/BH}
  if(fin){const l=occ(pos,k),n=l.length,i=Math.max(0,l.indexOf(k)),o=SP[Math.min(n,6)-1][i];cx+=o[0]*u;cy+=o[1]*u}
  return[cx,cy]}
@@ -337,31 +337,45 @@ function glTick(now){GLR=0;let more=false,done=false;for(const k in GL){const g=
   if(i!==g.i||e._fs!==g.way[i].s){g.i=i;e._fs=g.way[i].s;glFace(e,g.way[i].s,260)}
   if(u>=1){glPlace(e,...g.pts[g.pts.length-1]);glFace(e,g.way[g.way.length-1].s,260);delete GL[k];done=true}else more=true}
  if(done)glSettle();if(more&&!GLR)GLR=requestAnimationFrame(glTick)}
-function glMove(k,from,n,sm){const d=n>0?1:-1;glRun(k,Array.from({length:Math.abs(n)},(_,i)=>((from+d*(i+1))%44+44)%44),Math.abs(n)*sm)}
+function glMove(k,from,n,sm){const d=n>0?1:-1;glRun(k,Array.from({length:Math.abs(n)},(_,i)=>((from+d*(i+1))%NS+NS)%NS),Math.abs(n)*sm)}
 {const T=$('#tl');if(window.ResizeObserver)new ResizeObserver(()=>{glSize();jbUpd();T.querySelectorAll('.pw').forEach(e=>{if(e._x!==undefined)glPlace(e,e._x,e._y)})}).observe(T)}
 function tks(){const T=$('#tl');if(T.clientWidth!==TLW)glSize();jbUpd();G.ps.forEach((q,k)=>{let e=$('#pw'+k);if(q.out){e&&e.remove();delete GL[k];return}
  const fresh=!e;if(fresh){delete GL[k];e=document.createElement('div');e.id='pw'+k;e.className='pw';e.innerHTML=PW(q.c);T.appendChild(e);e._p=q.pos}
  if(G.ps.length>4)e.style.setProperty('width','3.3%','important');else e.style.removeProperty('width');
  const moving=!!G.mvg&&!!GL[k];
- const jn=q.j?1:0,jchg=q.pos==11&&e._j!==undefined&&jn!==e._j;e._j=jn;
+ const jn=q.j?1:0,jchg=q.pos==JI&&e._j!==undefined&&jn!==e._j;e._j=jn;
  if(!fresh&&!moving&&(q.pos!==e._p||jchg))glRun(k,[q.pos],650); /* jail and other jumps glide straight there */
  else if(!GL[k]&&!moving){glPlace(e,...tkXY(e._p,k,true));glFace(e,e._p,200)}
  e.classList.toggle('cur',k==G.cur)})}
 const COL=['#f0506e','#4f8df7','#34d17a','#f5b335','#a855f7','#fb923c'];
-const GC={br:'#8b5a3c',lb:'#8fd3f4',pk:'#e0529c',or:'#f59e0b',rd:'#dc2626',yl:'#facc15',gr:'#16a34a',bl:'#1d4ed8'};
-const GF={},GN={br:'Bangladesh',lb:'Argentina',pk:'Japan',or:'India',rd:'France',yl:'Spain',gr:'Australia',bl:'USA'};
+const GC={br:'#8b5a3c',lb:'#8fd3f4',pk:'#e0529c',or:'#f59e0b',rd:'#dc2626',yl:'#facc15',gr:'#16a34a',bl:'#1d4ed8'};Object.assign(GC,{tr:'#e11d48',ro:'#eab308',it:'#22c55e',de:'#9ca3af',uk:'#6366f1',ie:'#10b981',cn:'#ef4444'});
+const GF={},GN={br:'Bangladesh',lb:'Argentina',pk:'Japan',or:'India',rd:'France',yl:'Spain',gr:'Australia',bl:'USA'};Object.assign(GN,{tr:'Turkey',ro:'Romania',it:'Italy',de:'Germany',uk:'United Kingdom',ie:'Ireland',cn:'China'});
 const IC={};
 const BUY=t=>t=='p'||t=='r'||t=='u'||t=='hos'||t=='cas';
 const NM=s=>s.t=='hos'||s.t=='cas',saleV=s=>NM(s)?Math.floor(s.pr*.3):s.pr/2;
 const S=[],X=(n,t,pr)=>S.push({n,t,pr}),P=(n,pr,g,r,h)=>S.push({n,t:'p',pr,g,r,h}),R=n=>S.push({n,t:'r',pr:200,g:'r'}),U=n=>S.push({n,t:'u',pr:150,g:'u'});
 X('Start','go');P('Chittagong',60,'br',2,30);X('Community Chest','cc');P('Dhaka',60,'br',3,30);X('Hospital','hos',350);X('Income Tax','tax',200);R('North Railroad');
 P('Buenos Aires',100,'lb',5,50);X('Chance','ch');P('Tucumán',100,'lb',5,50);P('Chubut',120,'lb',6,50);X('Jail','jail');X('Heroin Addiction','meth');
-P('Kolkata',260,'or',16,200);U('Electric Company');P('Delhi',300,'or',22,200);X('International Airport','air');R('East Railroad');
-P('Osaka',140,'pk',8,70);X('Community Chest','cc');P('Kyoto',140,'pk',8,70);P('Tokyo',160,'pk',10,70);X('Vacation','park');
+P('Kolkata',260,'or',16,190);U('Electric Company');P('Delhi',300,'or',22,190);X('International Airport','air');R('East Railroad');
+P('Osaka',140,'pk',8,80);X('Community Chest','cc');P('Kyoto',140,'pk',8,80);P('Tokyo',160,'pk',10,80);X('Vacation','park');
 P('Marseille',220,'rd',18,150);X('Detox','relax');P('Nice',220,'rd',18,150);P('Paris',240,'rd',20,150);R('South Railroad');
 P('Valencia',220,'yl',18,160);X('Casino','cas',300);P('Barcelona',240,'yl',20,160);U('Water Works');P('Madrid',240,'yl',20,160);X('Go to Jail','gj');
 P('Melbourne',320,'gr',26,180);P('Sydney',300,'gr',24,180);X('Community Chest','cc');P('Brisbane',300,'gr',24,180);R('West Railroad');X('Cocaine Addiction','coc');
 X('Chance','ch');P('Los Angeles',350,'bl',28,200);X('Luxury Tax','tax',100);P('New York',400,'bl',32,200);
+const MAPS=[S.map(s=>({...s}))];
+S.length=0;
+{const AP=n=>S.push({n,t:'r',pr:200,g:'r',ap:1}),TX=(n,pr,pct)=>S.push({n,t:'tax',pr,pct}),RF=(n,pr)=>S.push({n,t:'ref',pr});
+X('Start','go');P('Antalya',60,'tr',2,30);P('Istanbul',80,'tr',4,30);P('Brasov',100,'ro',6,50);P('Bucharest',120,'ro',8,50);AP('TLV Airport');P('Milan',140,'it',10,80);P('Rome',160,'it',12,80);P('Munich',180,'de',14,100);P('Berlin',200,'de',16,100);X('Jail','jail');
+X('Treasure','cc');TX('Earnings Tax',0,10);X('Surprise','ch');X('Treasure','cc');AP('MUC Airport');X('Surprise','ch');X('Treasure','cc');TX('Premium Tax',75);X('Surprise','ch');X('Vacation','park');
+P('Beijing',220,'cn',18,150);P('Shanghai',240,'cn',20,150);P('Belfast',260,'ie',22,170);P('Dublin',280,'ie',24,170);AP('CDG Airport');P('Manchester',300,'uk',24,180);P('London',320,'uk',26,180);P('San Francisco',350,'bl',28,200);P('New York',400,'bl',32,200);X('Go to Jail','gj');
+X('Treasure','cc');X('Surprise','ch');TX('Premium Tax',75);X('Treasure','cc');AP('JFK Airport');X('Surprise','ch');RF('Tax Refund',50);X('Treasure','cc');X('Surprise','ch');}
+MAPS.push(S.map(s=>({...s})));
+S.length=0;MAPS[0].forEach(s=>S.push({...s}));
+function mapPost(){S.forEach(q=>{if(q.n=='Income Tax')q.pct=20;if(q.t=='u')q.ic=q.n=='Water Works'?TAP:BOLT;if(q.ap)q.ic=IC.air})}
+function setMap(i){i=i?1:0;const M=MAPS[i],ch=MAPI!==i||S.length!==M.length;MAPI=i;S.length=0;M.forEach(x=>S.push({...x}));NS=S.length;Q=NS/4-1;JI=Q+1;VI=2*JI;GJ=3*JI;BH=2*T+Q;
+document.documentElement.style.setProperty('--q',Q);try{mapPost()}catch(e){}
+if(ch){const t=$('#tl');if(t)t.innerHTML='';for(const k in GL)delete GL[k]}}
+
 
 /* Custom house/hotel rents: [1 house, 2, 3, 4, hotel]. Cities not listed use base rent x [5,15,45,80,125]. */
 const RENTS={Dhaka:[16,48,144,256,400],'Buenos Aires':[24,72,216,384,600],'Tucumán':[24,72,216,384,600],Chubut:[32,96,288,512,800],
@@ -376,12 +390,12 @@ function trT(sd,i){const l=G.tr[sd+'p'],k=l.indexOf(i);k<0?l.push(i):l.splice(k,
 function trX(){if(G.tr)G.tr.done=1;G.tr=null;trd()}
 function trNo(){const t=G.tr;t.done=1;L(G.ps[t.b].n+' rejected the offer from '+G.ps[t.a].n);G.tr=null;trd();draw()}
 function tipH(i){const s=S[i],o=G.own[i],f=n=>n.toLocaleString('en-US'),T=(a,v)=>`<div class=tr><span>${a}</span><b>${F(v)}</b></div>`;let h=`<b>${s.n}</b>`,b='';
-if(s.t=='p'){const r=s.r;h=`<div class=tb style="background:${GC[s.g]}"></div><b>${s.n}</b> ${GF[s.g]} ${GN[s.g]}`;b=T('Purchase price',s.pr)+T('Base rent',r)+(G.cf.dr!='Off'?T('Rent with full color set (no houses)',r*2):'')+T('With 1 house',RT(s,1))+T('With 2 houses',RT(s,2))+T('With 3 houses',RT(s,3))+T('With 4 houses',RT(s,4))+T('With hotel',RT(s,5))+T('Build cost per house / hotel',s.h)+T('Mortgage value',s.pr/2)}
-else if(s.t=='r')b=T('Purchase price',200)+`<div class=td>Rent depends on how many railroads the owner has: ${F(25)} → ${F(50)} → ${F(100)} → ${F(200)} (1 to 4 railroads). If you own two or more unmortgaged railroads and land on one of them without rolling doubles, you can pay ${F(50)} per station to travel to another one of yours.</div>`;
+if(s.t=='p'){const r=s.r;h=`<div class=tb style="background:${GC[s.g]}"></div><b>${s.n}</b> ${GF[s.g]} ${GN[s.g]}`;b=T('Purchase price',s.pr)+T('Base rent',r)+(G.cf.dr!='Off'?T('Rent with full color set (no houses)',r*2):'')+T('With 1 house',RT(s,1))+T('With 2 houses',RT(s,2))+T('With 3 houses',RT(s,3))+T('With 4 houses',RT(s,4))+T('With hotel',RT(s,5))+T('Build cost per house / hotel',s.h)+T('Mortgage value',s.pr/2)+(s.n=='Delhi'?`<div class=td>😷 Pollution fee: once Delhi is owned, every player who lands here pays ${F(5)} to the bank.</div>`:'')}
+else if(s.t=='r')b=T('Purchase price',200)+`<div class=td>Rent depends on how many ${s.ap?'airports':'railroads'} the owner has: ${F(25)} → ${F(50)} → ${F(100)} → ${F(200)} (1 to 4 ${s.ap?'airports':'railroads'}). If you own two or more unmortgaged ${s.ap?'airports':'railroads'} and land on one of them without rolling doubles, you can pay ${F(50)} per station to ${s.ap?'fly':'travel'} to another one of yours.</div>`;
 else if(s.t=='hos')b=T('Purchase price',s.pr)+T('Sell to bank',saleV(s))+`<div class=td>Rent is random: ${F(25)}, ${F(50)} or ${F(75)}. Illness cards and addiction treatment are paid to the owner.</div>`;
-else if(s.t=='cas')b=T('Purchase price',s.pr)+T('Sell to bank',saleV(s))+`<div class=td>Landing here opens the casino: 8 games to play. The owner is the house and pays winnings and collects losses (the bank if nobody owns it).</div>`;
+else if(s.t=='cas')b=T('Purchase price',s.pr)+T('Sell to bank',saleV(s))+`<div class=td>Landing here opens the casino: 9 games to play against the owner. The owner is the house and pays winnings and collects losses. Nobody can gamble until a player buys the casino, because the bank is never the house.</div>`;
 else if(s.t=='u')b=T('Purchase price',150)+`<div class=td>Rent = dice roll × 4 (one utility) or × 10 (both utilities)</div>`;
-else b={go:'Collect '+F(+G.cf.ss||200)+' from the bank each time you pass Start.',jail:'Just visiting. If jailed, get out by rolling doubles, paying $50, or using a Pardon card.',gj:'Go straight to jail without collecting $200.',park:'Rest stop; nothing happens.',tax:s.pct?'Pay '+s.pct+'% of your cash to the bank.':'Pay '+F(s.pr||0)+' to the bank.',meth:'Landing here makes you a heroin addict: every dice roll you make costs '+F(10)+', paid to the bank. Landing here again changes nothing.',coc:'Landing here makes you a cocaine addict: every dice roll you make costs '+F(15)+', paid to the bank. Landing here again changes nothing.',air:'You may fly 1 to 20 squares ahead for $10 per square, paid to the bank. Flying is optional, you cannot fly past Start, and the square cannot be bought.',relax:'Landing here removes all your addictions. You must stop on this square; passing it does nothing.',cc:'Draw a Community Chest card: money, a fine, or jail.',ch:'Draw a Chance card: move to another square, a reward, or a fine.'}[s.t].replace(/^/,'<div class=td>')+'</div>';
+else b={go:'Collect '+F(+G.cf.ss||200)+' from the bank each time you pass Start.',jail:'Just visiting. If jailed, get out by rolling doubles, paying $50, or using a Pardon card.',gj:'Go straight to jail without collecting $200.',park:'Rest stop; nothing happens.',tax:s.pct?'Pay '+s.pct+'% of your cash to the bank.':'Pay '+F(s.pr||0)+' to the bank.',meth:'Landing here makes you a heroin addict: every dice roll you make costs '+F(10)+', paid to the bank. Landing here again changes nothing.',coc:'Landing here makes you a cocaine addict: every dice roll you make costs '+F(15)+', paid to the bank. Landing here again changes nothing.',air:'You may fly 1 to 20 squares ahead for $10 per square, paid to the bank. You can only fly to cities, railroads and utilities (never Start, Jail, Vacation, the Hospital, the Casino or other special squares). Flying is optional, you cannot fly past Start, and the square cannot be bought.',relax:'Landing here removes all your addictions. You must stop on this square; passing it does nothing.',ref:'Landing here gives you a tax refund of '+F(s.pr)+' from the bank.',cc:'Draw a Community Chest card: money, a fine, or jail.',ch:'Draw a Chance card: move to another square, a reward, or a fine.'}[s.t].replace(/^/,'<div class=td>')+'</div>';
 if(BUY(s.t))b+=`<div class=to>${o>=0?'Owner: '+G.ps[o].n+(G.mg[i]?' (mortgaged)':'')+(G.hs[i]?' · '+(G.hs[i]==5?'hotel':f(G.hs[i])+(G.hs[i]==1?' house':' houses')):''):'Available to buy'}</div>`;
 return h+b}
 function lap(k){const q=G.ps[k];G.im.forEach(x=>{if(x.to==k&&x.from==q.pos&&!x.dead&&--x.left<=0){x.left=0;x.dead=1}})}
@@ -421,21 +435,21 @@ const OPT=[['jr','Collect rent while in jail',['On','Off'],'If the owner is in j
 ['sm','Starting cash',['250','500','750','1000','1250','1500','2000','2500','3000'],'The amount of cash every player starts the game with'],
 ['ro','Random player order',['On','Off'],'On = turn order is shuffled once at game start, then stays fixed · Off = you choose the turn order'],
 ['dr','Double rent on full set',['On','Off'],'On = base rent (no houses) is doubled when one player owns every property of a country · Off = base rent stays the same']];
-OPT.push(['ss','Start salary',['100','200','300','400'],'Cash collected each time a player passes Start'],['sb','Start landing bonus',['On','Off'],'Extra $100 for stopping exactly on Start'],['td','Three doubles = jail',['On','Off'],'Rolling doubles three times in a row sends you to jail'],['ad','Addiction squares',['On','Off'],'Off = the heroin and cocaine squares do nothing']);
+OPT.push(['mp','Map',['Map 1','Map 2'],'Map 1: world tour with Hospital, Casino, Airport and addictions (44 squares) · Map 2: classic 40-square board where the 4 airports work like railroads, with exclusive Treasure and Surprise cards'],['ss','Start salary',['100','200','300','400'],'Cash collected each time a player passes Start'],['sb','Start landing bonus',['On','Off'],'Extra $100 for stopping exactly on Start'],['td','Three doubles = jail',['On','Off'],'Rolling doubles three times in a row sends you to jail'],['ad','Addiction squares',['On','Off'],'Off = the heroin and cocaine squares do nothing']);
 const PRE={Classic:{i:'🎩',sm:'1500',ss:'200',sb:'On',au:'On',eb:'On',mg:'On',dr:'On',jr:'Off',vc:'On',td:'On',ad:'On'},'Quick game':{i:'⚡',sm:'750',ss:'300',au:'Off',eb:'Off',vc:'Off'},'High roller':{i:'💎',sm:'3000',ss:'400',au:'Hidden',vc:'On'},Chill:{i:'🌴',sm:'2000',ad:'Off',td:'Off',jr:'On'}};
-const SEC=[['💰 Money',['sm','ss','sb']],['🎲 Gameplay',['td','ad','jr','vc']],['🏠 Property',['eb','mg','dr','au']],['👥 Players',['ro']]];
+const SEC=[['🗺️ Map',['mp']],['💰 Money',['sm','ss','sb']],['🎲 Gameplay',['td','ad','jr','vc']],['🏠 Property',['eb','mg','dr','au']],['👥 Players',['ro']]];
 function cfPre(n){Object.assign(CF,PRE[n]);draw()}
 function cfRow(k){const [,l,v,d]=OPT.find(x=>x[0]==k);let c;if(v.length==2&&v[0]=='On')c=`<button class="sw${CF[k]=='On'?' on':''}" onclick="ddp('${k}','${CF[k]=='On'?'Off':'On'}')"><i></i></button>`;else c=`<div class="${v.length>4?'chips':'seg'}">${v.map(x=>`<button class="${x==CF[k]?'on':''}" onclick="ddp('${k}','${x}')">${k=='sm'||k=='ss'?'$'+x:x}</button>`).join('')}</div>`;return `<div class=cr><div class=ct><b>${l}</b><small>${d}</small></div>${c}</div>`}
 const lbC=()=>{let p='';try{p=SEATS.map((q,k)=>`<span class=lt style="--c:${COL[k]}">${PW(COL[k])}<small>${q.name}</small></span>`).join('')}catch(e){}return `<div class=lcn><div class=ltl>Busy-poly</div><div class=dice>${die(5)}${die(2)}</div><div class=lts>${p||'<small>Waiting for players…</small>'}</div></div>`};
-let CF={jr:'Off',au:'On',vc:'On',eb:'On',mg:'On',sm:'1000',ro:'On',dr:'On',ss:'200',sb:'On',td:'On',ad:'On'},OP=null,ORD=[0,1,2,3,4,5];
+let CF={mp:'Map 1',jr:'Off',au:'On',vc:'On',eb:'On',mg:'On',sm:'1000',ro:'On',dr:'On',ss:'200',sb:'On',td:'On',ad:'On'},OP=null,ORD=[0,1,2,3,4,5];
 const inRoom=()=>{try{return !!ROOM}catch(e){return false}};
 const ordN=()=>{try{return inRoom()?Math.max(2,SEATS.length):MAXP}catch(e){return MAXP}};
 const ordList=n=>{const o=ORD.filter(k=>k<n);for(let k=0;k<n;k++)if(!o.includes(k))o.push(k);return o};
 const ordName=k=>{try{return inRoom()&&SEATS[k]?SEATS[k].name:'Player '+(k+1)}catch(e){return 'Player '+(k+1)}};
 function ordUI(){const n=ordN();return '<div class=sr style="display:block"><div><b>Turn order</b></div><div id=ol>'+ordList(n).map(k=>`<div class=oi data-k=${k}><span class=av style="background:${COL[k]}">${k+1}</span><b>${ordName(k)}</b><span class=oh>☰</span></div>`).join('')+'</div></div>'}
 function ordInit(){const l=$('#ol');if(!l)return;l.querySelectorAll('.oi').forEach(it=>{it.onpointerdown=e=>{e.preventDefault();it.setPointerCapture(e.pointerId);it.classList.add('drag');const mv=ev=>{const y=ev.clientY;for(const o of [...l.children]){if(o===it)continue;const r=o.getBoundingClientRect(),mid=r.top+r.height/2,ch=[...l.children],idx=ch.indexOf(o),me=ch.indexOf(it);if(me<idx&&y>mid)l.insertBefore(it,o.nextSibling);else if(me>idx&&y<mid)l.insertBefore(it,o)}},up=()=>{it.classList.remove('drag');it.removeEventListener('pointermove',mv);it.removeEventListener('pointerup',up);it.removeEventListener('pointercancel',up);ORD=[...l.children].map(x=>+x.dataset.k)};it.addEventListener('pointermove',mv);it.addEventListener('pointerup',up);it.addEventListener('pointercancel',up)}})}
-function ddo(k){OP=OP==k?null:k;draw()}function ddp(k,v){CF[k]=v;OP=null;draw()}
-function lobbyBoard(){const g=G;G={ps:[],own:Array(44).fill(-1),hs:Array(44).fill(0),mg:Array(44).fill(false),cf:{...CF},vac:0};let h='';try{h=S.map((s,i)=>cell(s,i)).join('')}catch(e){console.error(e)}G=g;$('#b').innerHTML=h+'<div id=c>'+lbC()+'</div>'}
+function ddo(k){OP=OP==k?null:k;draw()}function ddp(k,v){CF[k]=v;OP=null;if(k=='mp')setMap(v=='Map 2'?1:0);draw()}
+function lobbyBoard(){const g=G;G={ps:[],own:Array(NS).fill(-1),hs:Array(NS).fill(0),mg:Array(NS).fill(false),cf:{...CF},vac:0};let h='';try{h=S.map((s,i)=>cell(s,i)).join('')}catch(e){console.error(e)}G=g;$('#b').innerHTML=h+'<div id=c>'+lbC()+'</div>'}
 function menu(){lobbyBoard();$('#p').className='lob';$('#p').innerHTML='<div class=box><div class=lbh>⚙️ Game settings<small>Host only</small></div><div class=pre>'+Object.keys(PRE).map(n=>`<button class=pc onclick="cfPre('${n}')">${PRE[n].i} ${n}</button>`).join('')+'</div>'+SEC.map(([t,ks])=>`<div class=st>${t}</div>`+ks.map(cfRow).join('')).join('')+(CF.ro=='Off'?ordUI():'')+'</div><div class=box></div>';ordInit()}
 function gx(){const n=v=>v.toLocaleString('en-US'),l=G.im.map(x=>`<div class=mr>🛡️ <b>${G.ps[x.to].n} · ${S[x.i].n} (${n(x.left)} laps)</b></div>`);return l.length?'<div class=box>'+l.join('')+'</div>':''}
 function aend(){const a=G.au,b=a.al.map(k=>[k,a.bids[k]||0]).filter(x=>x[1]>0);if(b.length){const mx=Math.max(...b.map(x=>x[1])),w=b.filter(x=>x[1]==mx);a.who=w[Math.random()*w.length|0][0];a.bid=mx}afin()}
@@ -446,7 +460,7 @@ bw.addEventListener('contextmenu',e=>e.preventDefault());
 const cp=()=>G.ps[G.cur],L=t=>{G.log.unshift(t);G.log.length=Math.min(G.log.length,10)};
 const grp=g=>S.map((s,i)=>s.g==g?i:-1).filter(i=>i>=0),mono=(i,p)=>grp(S[i].g).every(j=>G.own[j]==p);
 const cnt=(t,o)=>S.filter((s,j)=>s.t==t&&G.own[j]==o).length;
-function start(n){$('#tl').innerHTML='';G={ps:Array.from({length:n},(_,i)=>({n:'Player '+(i+1),c:COL[i],m:+CF.sm||1500,pos:0,j:0,f:0,out:false})),cur:0,own:Array(44).fill(-1),hs:Array(44).fill(0),mg:Array(44).fill(false),ph:'roll',dbl:0,d:[1,1],log:['Game started!'],to:-1,win:null,im:[],cf:{...CF},vac:0};{const r=[...Array(n).keys()];if(CF.ro=='On'){for(let k=r.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[r[k],r[j]]=[r[j],r[k]]}G.ord=r}else G.ord=ordList(n).filter(k=>k<n);G.cur=G.ord[0]}draw()}
+function start(n){setMap(CF.mp=='Map 2'?1:0);$('#tl').innerHTML='';G={map:MAPI,ps:Array.from({length:n},(_,i)=>({n:'Player '+(i+1),c:COL[i],m:+CF.sm||1500,pos:0,j:0,f:0,out:false})),cur:0,own:Array(NS).fill(-1),hs:Array(NS).fill(0),mg:Array(NS).fill(false),ph:'roll',dbl:0,d:[1,1],log:['Game started!'],to:-1,win:null,im:[],cf:{...CF},vac:0};{const r=[...Array(n).keys()];if(CF.ro=='On'){for(let k=r.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[r[k],r[j]]=[r[j],r[k]]}G.ord=r}else G.ord=ordList(n).filter(k=>k<n);G.cur=G.ord[0]}draw()}
 function rent(i){const s=S[i],o=G.own[i];if(s.t=='hos'){const a=[25,25,25,50,75];return a[Math.random()*a.length|0]}if(s.t=='cas'){const a=[-50,-75,100,125];return a[Math.random()*a.length|0]}if(s.t=='r')return 25*2**(cnt('r',o)-1);if(s.t=='u')return(G.d[0]+G.d[1])*(cnt('u',o)==2?10:4);const h=G.hs[i];return h?RT(s,h):s.r*(mono(i,o)&&G.cf.dr!='Off'?2:1)}
 function pay(p,a,to){if(to&&a>0)owe(p,a,to);else{p.m-=a;if(!to&&G.vf&&G.cf.vc=='On')G.vac+=a;if(to)to.m+=a}G.to=to?G.ps.indexOf(to):-1;payDebts()}
 /* a payer who cannot afford a payment to a player: only the cash they have is paid now, the rest becomes a debt claim paid later from asset sales */
@@ -457,13 +471,13 @@ function dcTake(k,h,amt){let r=amt;G.dc.forEach(x=>{if(x.d==k&&x.h==h&&r>0){cons
 /* when a debtor's balance rises, the covered part of the debt claims goes to the creditors */
 function payDebts(){if(!G||!G.ps||!G.dc||!G.dc.length)return;G.ps.forEach((q,k)=>{if(q.out)return;const m={};G.dc.forEach(x=>{if(x.d==k)m[x.h]=(m[x.h]||0)+x.amt});const T=Object.values(m).reduce((a,v)=>a+v,0);if(!T)return;const cov=T-Math.max(0,-q.m);if(cov<=0)return;
 wf(Object.keys(m).map(h=>({h:+h,a:m[h]})),cov).forEach(c=>{if(c.p>0){dcTake(k,c.h,c.p);if(c.h>=0){G.ps[c.h].m+=c.p;L('💸 '+G.ps[c.h].n+' received '+F(c.p)+' of the debt owed by '+q.n)}}})})}
-const IX=n=>S.findIndex(q=>q.n==n);const jail=p=>{p.pos=11;p.j=1;G.dbl=0},ps=()=>G.ps.filter(q=>!q.out&&q!=cp());
-const go=i=>{const p=cp();G.mq=((i-p.pos)%44+44)%44};
+const IX=n=>S.findIndex(q=>q.n==n);const jail=p=>{p.pos=JI;p.j=1;G.dbl=0},ps=()=>G.ps.filter(q=>!q.out&&q!=cp());
+const go=i=>{const p=cp();G.mq=((i-p.pos)%NS+NS)%NS};
 const CH=[['Advance to Start',()=>go(0)],['Advance to Paris',()=>go(IX('Paris'))],['Bank dividend: collect $50',p=>p.m+=50],['Go back 3 spaces',p=>{G.mq=-3}],['Go to Jail',jail],['Speeding fine: pay $15',p=>pay(p,15)],['Pardon card',p=>p.f++],['Pay each player $50',p=>ps().forEach(q=>pay(p,50,q))],['You caught gonorrhea! Pay $100 to the hospital for treatment',p=>hosPay(p,100)],['You caught hepatitis C! Pay $150 to the hospital for treatment',p=>hosPay(p,150)]];
 const CC=[['Bank error in your favor: collect $200',p=>p.m+=200],['Doctor fees: pay $50',p=>pay(p,50)],['Stock sale: collect $45',p=>p.m+=45],['Inheritance: collect $100',p=>p.m+=100],['Go to Jail',jail],['Pardon card',p=>p.f++],['Collect $10 from each player',p=>ps().forEach(q=>pay(q,10,p))],['Advance to Start',()=>go(0)],['Repairs: $25 per house, $100 per hotel',p=>{let t=0;G.hs.forEach((h,i)=>{if(G.own[i]==G.cur)t+=h==5?100:h*25});pay(p,t)}],[()=>casWT(),p=>casWin(p)],[()=>casLT(),p=>casLose(p)]];
 /* ===== Extra Surprise (CH) and Treasure (CC) cards ===== */
 const myProps=()=>G.own.filter(o=>o==G.cur).length,rich=d=>ps().sort((a,b)=>(b.m-a.m)*d)[0];
-const nextRail=()=>{const p=cp();for(let n=1;n<44;n++){const i=(p.pos+n)%44;if(S[i].t=='r')return i}};
+const nextRail=()=>{const p=cp();for(let n=1;n<NS;n++){const i=(p.pos+n)%NS;if(S[i].t=='r')return i}};
 CH.push(
 ['Catch the train: advance to the next railroad',()=>go(nextRail())],
 ['Lottery win: collect $150',p=>p.m+=150],
@@ -502,10 +516,77 @@ CC.push(
 ['Clean living: collect $100 if you have no addiction, otherwise pay $50',p=>{if(p.me||p.co)pay(p,50);else p.m+=100}],
 ['Birthday party: collect $20 from each player',p=>ps().forEach(q=>pay(q,20,p))]);
 CH.push(['Detox card: keep it and use it any time to cure all your addictions',p=>{p.dx=(p.dx||0)+1}]);CC.push(['Detox card: keep it and use it any time to cure all your addictions',p=>{p.dx=(p.dx||0)+1}]);
+/* ===== Map 2 cards: the shared safe cards plus exclusive spicy Surprise and Treasure cards ===== */
+const myAir=()=>S.filter((s,i)=>s.t=='r'&&G.own[i]===G.cur).length;
+const sets2=()=>[...new Set(S.filter(s=>s.t=='p').map(s=>s.g))].filter(g=>S.every((s,i)=>s.g!=g||G.own[i]===G.cur)).length;
+const gamble=(p,win,lose,w,l)=>{if(roll1(2)){L('🍀 '+p.n+' '+w+': +'+F(win));p.m+=win}else{L('💥 '+p.n+' '+l+': -'+F(lose));pay(p,lose)}};
+const CH2x=[
+['Airport security found 3 kilos of Turkish delight in your bag: pay a $60 customs fine',p=>pay(p,60)],
+['Your flight is delayed and you fall asleep at the gate: skip your next turn',p=>{p.hol=1;G.dbl=0}],
+['Free upgrade to first class! Advance to the next airport',()=>go(nextRail())],
+['A "vampire" in Brasov charged you $50 for a "blood-curdling" castle tour',p=>pay(p,50)],
+['You put pineapple on a pizza in Naples. Italy is outraged: pay an $80 fine',p=>pay(p,80)],
+['You cooked a perfect carbonara! Every other player pays you $20 for a plate',p=>ps().forEach(q=>pay(q,20,p))],
+['Oktoberfest! You buy a round of beers: pay $15 to each other player',p=>ps().forEach(q=>pay(p,15,q))],
+['German bureaucracy: you must fill in form 27B/6, stamped three times. Pay a $70 fee',p=>pay(p,70)],
+['Tea time in London: you pause for tea and skip your next turn, but the biscuits are free. Collect $40',p=>{p.hol=1;G.dbl=0;p.m+=40}],
+['It rains in Manchester again: umbrella costs $25',p=>pay(p,25)],
+['A leprechaun offers you a deal in Dublin: 50-50 to win $200 or lose $50',p=>gamble(p,200,50,'caught the leprechaun gold','got tricked by the leprechaun')],
+['You drank a pint of Guinness in Belfast: you can only roll one dice for your next 2 turns',p=>{p.sd=Math.max(p.sd||0,2)}],
+['You hugged a panda in Chengdu and went viral! Every other player pays you $25 in likes',p=>ps().forEach(q=>pay(q,25,p))],
+['Great Wall selfie gone wrong: you are stuck on the wall. Go back 4 spaces',()=>{G.mq=-4}],
+['A dim sum feast in Shanghai: pay $55 (the bill was longer than the menu)',p=>pay(p,55)],
+['You invest in a startup in San Francisco: 50-50 to win $250 or lose $100',p=>gamble(p,250,100,'sold the startup to a unicorn','got ghosted by the founder')],
+['Yellow cab scam in New York: the driver took the scenic route. Pay $90',p=>pay(p,90)],
+['Your "emotional support goat" caused a scene at the airport. Go to Jail',jail],
+['Lost luggage! Pay $20 for each property you own',p=>pay(p,20*myProps())],
+['Frequent flyer miles: collect $40 for each airport you own (at least $20)',p=>p.m+=Math.max(20,40*myAir())],
+['Your flight is overbooked and you give up your seat: collect a $120 voucher',p=>p.m+=120],
+['The carpet seller says "special price for you, my friend": pay $85 for a carpet that does not fly',p=>pay(p,85)],
+['Hot air balloon over Cappadocia: the wind carries you forward 6 spaces',()=>{G.mq=6}],
+['Eurovision night! Romania gives you 12 points: collect $60. Everyone else gets nul points',p=>p.m+=60],
+['Wrong flight! You swap places with a random player (if they are not in jail)',p=>{const q=anyOther();if(!q||q.j||p.j){L('The flights were all full, so nothing happened');return}const t=p.pos;p.pos=q.pos;q.pos=t;L('✈️ '+p.n+' and '+q.n+' swapped places')}],
+['Hackers from Silicon Valley drained your account: lose 15% of your cash',p=>pay(p,Math.max(0,Math.floor(p.m*.15)))],
+['Mystery bag at the baggage claim: roll a die. 1-3 it is a bomb of dirty socks (pay $40), 4-6 it holds $120',p=>{const d=1+roll1(6);L('🎲 '+p.n+' rolled '+d);if(d<=3)pay(p,40);else p.m+=120}],
+['You become a tourist guide and sell fake "authentic" souvenirs: take $35 from the player with the most cash',p=>{const q=rich(1);if(q)pay(q,Math.min(35,Math.max(0,q.m)),p)}],
+['Airline strike! Every player pays $30 to the Vacation pot',()=>G.ps.forEach(q=>{if(!q.out)pay(q,30)})],
+['Red-eye flight: you arrive early and take the lead. Advance to the nearest airport ahead and collect $30',p=>{p.m+=30;go(nextRail())}]
+];
+const CC2x=[
+['You won the Bundesliga bet! Collect $120',p=>p.m+=120],
+['Your sourdough bread went viral in San Francisco: collect $70',p=>p.m+=70],
+['The King invites you to tea at the palace. You bow and leave with $100',p=>p.m+=100],
+['Brexit rebate: the UK sends you $90 (nobody knows why)',p=>p.m+=90],
+['Grandma\'s Sunday pasta: collect $20 from each player',p=>ps().forEach(q=>pay(q,20,p))],
+['You found a treasure in Dracula\'s crypt: collect $150',p=>p.m+=150],
+['St. Patrick\'s Day parade! Collect $15 from each player for the green hats',p=>ps().forEach(q=>pay(q,15,p))],
+['You found a four-leaf clover: take a Pardon card',p=>p.f++],
+['Lucky red envelope from grandma: collect $88',p=>p.m+=88],
+['Panda diplomacy: you babysit a panda and get $60 plus a free hug',p=>p.m+=60],
+['Duty free spree: you bought 12 chocolate bars and a perfume. Pay $45',p=>pay(p,45)],
+['Mobile payment lottery: scan the code and win a random prize',p=>{const v=[20,50,80,120,200][roll1(5)];L('📱 '+p.n+' won '+F(v));p.m+=v}],
+['Currency mix-up at the airport exchange: roll a die. Even collect $80, odd pay $40',p=>{const d=1+roll1(6);L('🎲 '+p.n+' rolled '+d);if(d%2==0)p.m+=80;else pay(p,40)}],
+['Airline loyalty program: collect $50 for each airport you own (at least $50)',p=>p.m+=Math.max(50,50*myAir())],
+['A street performer in Rome pickpocketed you: pay $35',p=>pay(p,35)],
+['Oktoberfest barrel: if you own Munich or Berlin collect $120, otherwise pay $40 for the damage',p=>{if(['Munich','Berlin'].some(n=>G.own[IX(n)]===G.cur))p.m+=120;else pay(p,40)}],
+['Complete country set bonus: collect $60 for each country you fully own (or $30 if you own none)',p=>{const n=sets2();p.m+=n?60*n:30}],
+['Charity gala: the poorest player receives $80 from you',p=>{const q=rich(-1);if(q)pay(p,80,q)}],
+['A flight attendant spilled coffee on you. The airline pays $65 compensation',p=>p.m+=65],
+['You told a joke in Berlin and nobody laughed (they never do). Pay $20',p=>pay(p,20)],
+['Air traffic control strike in Paris! Every player pays $30 to the Vacation pot',()=>G.ps.forEach(q=>{if(!q.out)pay(q,30)})],
+['Instagram influencer deal in Istanbul: collect $100 but every other player gets $20 for jealousy',p=>{p.m+=100;ps().forEach(q=>pay(p,20,q))}],
+['You paid for the whole table at a Chinese banquet to save face: pay $25 to each player and take a Pardon card',p=>{ps().forEach(q=>pay(p,25,q));p.f++}],
+['Tax inspector from Berlin finds an error in your favor: collect $75',p=>p.m+=75],
+['Mamma mia! You won the Milan fashion lottery: collect $110',p=>p.m+=110]
+];
+const keep2=a=>a.filter(c=>typeof c[0]=='string'&&!/Paris|hospital|etox|addict|Rehab|Clean living|railroad|asino|Wild night/.test(c[0]));
+const CH2=[...keep2(CH),...CH2x],CC2=[...keep2(CC),...CC2x];
+
 function dxUse(){const k=viewer(),p=G.ps[k];if(G.busy||G.au||G.win!=null||!p||p.out||!(p.dx>0))return;if(!(p.me||p.co)){toast('You have no addiction to cure');return}p.dx--;p.me=p.co=0;L('💉 '+p.n+' used a Detox card: all addictions are gone');draw()}
-function card(t){const c=t=='ch'?CH:CC,[x,f]=c[Math.random()*c.length|0];L((t=='ch'?'Surprise: ':'Treasure: ')+(typeof x=='function'?x():x));f(cp())}
+function card(t){const c=G.map==1?(t=='ch'?CH2:CC2):(t=='ch'?CH:CC),[x,f]=c[Math.random()*c.length|0];L((t=='ch'?'Surprise: ':'Treasure: ')+(typeof x=='function'?x():x));f(cp())}
 function land(){G.rt=-1;G.vf=1;landX();G.vf=0;{const h=cp();if(S[h.pos].t=='park'&&!h.out){h.hol=1;G.dbl=0;L('🏖️ '+h.n+' is on holiday and will skip their next turn')}}G.im=G.im.filter(x=>{if(x.dead){L('🛡️ '+G.ps[x.to].n+' rent immunity on '+S[x.i].n+' has ended');return false}return true});{const p=cp(),s=S[p.pos];if(s.t=='r'&&G.own[p.pos]===G.cur&&!G.mg[p.pos]&&!G.tv)G.rt=p.pos}}function landX(){const p=cp(),i=p.pos,s=S[i];
 if(BUY(s.t)){const o=G.own[i];if(o<0){if(p.m>=s.pr||G.cf.au!='Off')G.ph='buy';else L('You cannot afford '+s.n)}else if(o!=G.cur&&!G.mg[i]&&!G.im.some(x=>x.i==i&&x.to==G.cur)&&(cf('jr')||!G.ps[o].j)){const r=rent(i);if(r<0){L(p.n+' received '+F(-r)+' from '+G.ps[o].n+' ('+s.n+')');pay(G.ps[o],-r,p)}else{L(p.n+' paid '+F(r)+' rent to '+G.ps[o].n+' ('+s.n+')');pay(p,r,G.ps[o])}}}
+else if(s.t=='ref'){p.m+=s.pr;L('💸 '+p.n+' received a tax refund of '+F(s.pr))}
 else if(s.t=='tax'){const a=s.pct?Math.floor(Math.max(0,p.m)*s.pct/100):s.pr;L(p.n+' paid '+F(a)+' in tax');pay(p,a)}
 else if(s.t=='park'&&G.cf.vc=='On'&&G.vac){L(p.n+' won '+F(G.vac)+' in vacation cash! 🏖️');p.m+=G.vac;G.vac=0}else if(s.t=='gj'){L(p.n+' went to jail');jail(p)}
 else if(s.t=='meth'){if(!p.me&&G.cf.ad!='Off'){p.me=1;L('💊 '+p.n+' is now a heroin addict: every dice roll costs $10')}}
@@ -514,7 +595,7 @@ else if(s.t=='coc'){if(!p.co&&G.cf.ad!='Off'){p.co=1;L('💊 '+p.n+' is now a co
 else if(s.t=='cc'||s.t=='ch')card(s.t)}
 function settle(){payDebts();const p=cp();G.ph=p.m<0?'debt':G.dbl>0&&!p.j?'roll':'end'}
 function after(){if(G.ph!='buy')settle();draw()}
-function mv(n){const p=cp(),k=G.cur;G.busy=G.mvg=true;G.sm=Math.round(Math.max(130,Math.min(260,1700/Math.max(1,Math.abs(n)))));if(n){window.evBc&&evBc({t:'m',k,from:p.pos,n,sm:G.sm});glMove(k,p.pos,n,G.sm);draw()}let seen=G.log[0];const st=()=>{if(n!=0){const d=n>0?1:-1;n-=d;p.pos=(p.pos+d+44)%44;if(d>0&&p.pos==IX('Hospital')&&G.own[p.pos]===G.cur){pay(p,25);L('🏥 '+p.n+' paid '+F(25)+' to the bank for hospital upkeep')}if(d>0)lap(G.cur);if(d>0&&p.pos==0){const sal=+G.cf.ss||200;if(n==0&&G.cf.sb!='Off'){p.m+=100;L(p.n+' landed on Start: extra $100 bonus')}p.m+=sal;L(p.n+' passed Start: +'+F(sal))}if(G.log[0]!==seen){seen=G.log[0];draw()}setTimeout(st,G.sm)}else{G.busy=G.mvg=false;land();if(G.mq){const q=G.mq;G.mq=0;mv(q)}else after()}};st()}
+function mv(n){const p=cp(),k=G.cur;G.busy=G.mvg=true;G.sm=Math.round(Math.max(130,Math.min(260,1700/Math.max(1,Math.abs(n)))));if(n){window.evBc&&evBc({t:'m',k,from:p.pos,n,sm:G.sm});glMove(k,p.pos,n,G.sm);draw()}let seen=G.log[0];const st=()=>{if(n!=0){const d=n>0?1:-1;n-=d;p.pos=(p.pos+d+NS)%NS;if(d>0&&p.pos==IX('Hospital')&&G.own[p.pos]===G.cur){pay(p,25);L('🏥 '+p.n+' paid '+F(25)+' to the bank for hospital upkeep')}if(d>0)lap(G.cur);if(d>0&&p.pos==0){const sal=+G.cf.ss||200;if(n==0&&G.cf.sb!='Off'){p.m+=100;L(p.n+' landed on Start: extra $100 bonus')}p.m+=sal;L(p.n+' passed Start: +'+F(sal))}if(G.log[0]!==seen){seen=G.log[0];draw()}setTimeout(st,G.sm)}else{G.busy=G.mvg=false;land();if(G.mq){const q=G.mq;G.mq=0;mv(q)}else after()}};st()}
 function roll(){if(G.ph!='roll'||G.busy)return;if(G.dm&&G.dm.p.includes(G.cur)){toast('Choose whether to pay the cost of living first');return}G.busy=true;const one=cp().sd>0,a=1+Math.random()*6|0,b=one?0:1+Math.random()*6|0;window.evBc&&evBc({t:'rs',a,b});diceToss(a,b);draw();setTimeout(()=>{G.busy=false;rollDone(a,b)},DICE_MS)}
 function hl(k){if(G.busy)return;G.hlk=1;document.querySelectorAll('.sq').forEach(e=>{const m=e.dataset.o==k;e.style.opacity=m?'':'.18';e.style.outline=m?'3px solid '+COL[k]:'';e.style.position='relative';e.style.zIndex=m?2:''})}
 function hr(){if(G.hlk){G.hlk=0;draw()}}
@@ -534,7 +615,7 @@ if(d>0){if(!mono(i,G.cur)||grp(s.g).some(j=>G.mg[j])||G.hs[i]>=5||(cf('eb')&&G.h
 else{if(!G.hs[i]||(cf('eb')&&G.hs[i]<Math.max(...hs)))return;G.hs[i]--;p.m+=s.h/2}payDebts();draw()}
 function mort(i){const s=S[i],p=cp();if(G.win!=null||G.own[i]!=G.cur)return;if(G.mg[i]){const c=Math.ceil(s.pr*.55);if(p.m<c)return;p.m-=c;G.mg[i]=false}else{if(grp(s.g).some(j=>G.hs[j]))return;if(cf('mg')&&!NM(s)){G.mg[i]=true;p.m+=s.pr/2}else{G.own[i]=-1;p.m+=saleV(s);L(p.n+' sold '+s.n+' to the bank')}}payDebts();draw()}
 
-const SIDE=i=>i>0&&i<11?'sdt':i>11&&i<22?'sdr':i>22&&i<33?'sdb':i>33?'sdl':'';
+const SIDE=i=>i>0&&i<JI?'sdt':i>JI&&i<VI?'sdr':i>VI&&i<GJ?'sdb':i>GJ?'sdl':'';
 const FB=g=>GF[g].replace(/<clipPath[\s\S]*?<\/clipPath>/,'').replace(/ clip-path="url\(#fcp\)"/,'').replace(/<circle cx=12 cy=12 r=11\.5 fill=none stroke="#fff6" ?\/>/,'').replace('width="1em" height="1em"','width="100%" height="100%" preserveAspectRatio="none"');
 const HSV='<svg class=bh viewBox="0 0 24 24"><path d="M2 12 12 3l10 9z" fill="#c2410c" stroke="#7c2d12"/><rect x="4.5" y="12" width="15" height="9.5" fill="url(#brk)" stroke="#7f1d1d"/><rect x="10" y="15" width="4" height="6.5" fill="#fde68a" stroke="#7f1d1d" stroke-width=".6"/><rect x="16.5" y="3.5" width="2.2" height="4" fill="#7c2d12"/></svg>';
 const HTSV='<svg class="bh ht" viewBox="0 0 24 32"><rect x="3" y="4" width="18" height="26" rx="1.5" fill="url(#gls)" stroke="#0c4a6e"/><rect x="1.5" y="1.5" width="21" height="4.5" rx="1" fill="#fbbf24" stroke="#92400e" stroke-width=".8"/>'+[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${5+c*5.5}" y="${8.5+r*5}" width="3.4" height="3.2" fill="${(r+c)%2?'#fef9c3':'#bae6fd'}"/>`).join('')).join('')+'<rect x="10" y="25" width="4" height="5" fill="#0c4a6e"/></svg>';
@@ -542,23 +623,24 @@ const BLD=h=>h==5?HTSV:HSV.repeat(h);
 document.body.insertAdjacentHTML('afterbegin','<svg width=0 height=0 style="position:absolute" aria-hidden=true><defs><pattern id=brk width=6 height=4 patternUnits=userSpaceOnUse><rect width=6 height=4 fill="#b91c1c"/><path d="M0 2h6M3 0v2M0 2v2M6 2v2" stroke="#fca5a5" stroke-width=".5" fill=none /></pattern><linearGradient id=gls x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#7dd3fc"/><stop offset=.5 stop-color="#1d4ed8"/><stop offset=1 stop-color="#1e3a8a"/></linearGradient></defs></svg>');
 const STX='<svg viewBox="0 0 120 80"><defs><linearGradient id=sg x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#d9f545"/><stop offset=1 stop-color="#68a516"/></linearGradient></defs><text x=60 y=34 text-anchor=middle font-family="Nunito,Arial,sans-serif" font-weight=900 font-size=29 fill="url(#sg)" stroke="#3f6b0c" stroke-width=.6>START</text><path d="M38 42l22 14-22 14z" fill="url(#sg)"/><path d="M62 42l22 14-22 14z" fill="url(#sg)"/></svg>';
 const SKL='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c-3.2 0-5.4 2-5.4 4.8 0 1.7.8 2.9 2 3.6V13h6.8v-1.8c1.2-.7 2-1.9 2-3.6 0-2.8-2.2-4.8-5.4-4.8z" fill="#fff" stroke="none"/><circle cx="9.7" cy="8" r="1.3" fill="#3b372f" stroke="none"/><circle cx="14.3" cy="8" r="1.3" fill="#3b372f" stroke="none"/><path d="M4.5 21l15-6M19.5 21l-15-6"/></svg>';
+const REFI='<svg viewBox="0 0 24 24"><rect x="2" y="5.5" width="20" height="13" rx="2.4" fill="#86efac" stroke="#166534" stroke-width="1.2"/><circle cx="12" cy="12" r="3.2" fill="#22c55e" stroke="#166534"/><path d="M5 9h2M17 15h2" stroke="#166534" stroke-width="1.5" stroke-linecap="round"/></svg>';
 const DOC='<svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="13" height="18" rx="2.5" fill="#8f94ad"/><path d="M6.5 8h7M6.5 11.5h4" stroke="#3b372f" stroke-width="1.6" stroke-linecap="round"/><path d="M20.5 8.2l-1.3-1.3a1.2 1.2 0 00-1.7 0L11.5 13l-.8 3.2 3.2-.8 6.1-6a1.2 1.2 0 000-1.7z" fill="#fff"/></svg>';
 function cell(s,i){const o=G.own[i],h=G.hs[i],q=RC(i),sd=SIDE(i),p=s.t=='p',st=`grid-area:${q[0]}/${q[1]};${G.mg[i]?'opacity:.45':''}`;
 if(!sd){let c='';
 if(i==0)c=`<div class=stx>${STX}</div>`;
-else if(i==11)c='<div class=jv></div><div class=jt>Passing by</div><div class=jb><span>In Prison</span></div>';
-else if(i==22)c=`<div class=cn>${IC.park}<b>Vacation</b>${cf('vc')?`<span class=vcm>${F(G.vac||0)}</span>`:''}</div>`;
+else if(i==JI)c='<div class=jv></div><div class=jt>Passing by</div><div class=jb><span>In Prison</span></div>';
+else if(i==VI)c=`<div class=cn>${IC.park}<b>Vacation</b>${cf('vc')?`<span class=vcm>${F(G.vac||0)}</span>`:''}</div>`;
 else c=`<div class=cn>${SKL}<b>Go to prison</b></div>`;
 return `<div class="sq cor" data-i=${i} data-o=-1 style="${st}"><div class=in>${c}</div></div>`}
-const pr=s.pr&&s.t!='tax',lab=s.t=='cc'?'Treasure':s.t=='ch'?'Surprise':s.t=='air'?'Airport':s.n,col=s.t=='cc'?'#f6a640':s.t=='ch'?'#ff7fb4':'',
+const pr=s.pr&&s.t!='tax'&&s.t!='ref',lab=s.t=='cc'?'Treasure':s.t=='ch'?'Surprise':s.t=='air'?'Airport':s.n,col=s.t=='cc'?'#f6a640':s.t=='ch'?'#ff7fb4':s.t=='ref'?'#7be3a0':'',
 nm=`<div class="t2${lab.length>10?' lg2':lab.length>7?' lg':''}"${col?` style="color:${col}"`:''}>${lab}</div>`,
-ic=`<div class="t1${['hos','cas','meth','coc','air'].includes(s.t)?' big':''}${s.t=='air'?' airi':''}">${s.t=='tax'?DOC:s.ic||IC[s.t]||''}</div>`,
+ic=`<div class="t1${['hos','cas','meth','coc','air'].includes(s.t)?' big':''}${s.t=='air'?' airi':''}">${s.t=='tax'?DOC:s.t=='ref'?REFI:s.ic||IC[s.t]||''}</div>`,
 bar=!pr?'':o>=0?`<div class="t3 own" style="--oc:${COL[o]}">${BLD(h)}</div>`:`<div class=t3><span class=pill>${s.pr}<i>$</i></span></div>`;
 let cls,body;
 if(p){cls='pp';body=`<div class=bgl>${FB(s.g)}</div><div class=fgb>${GF[s.g]}</div><div class=pad></div>${nm}<div class=fl1></div>${bar}`}
 else if(s.t=='r'||s.t=='u'){cls=s.t=='r'?'rr':'ut';body=`${ic}${nm}<div class=fl1></div>${bar}`}
 else if(s.t=='hos'||s.t=='cas'){cls=s.t=='hos'?'rr hos0':'ut cas0';body=`${ic}${nm}<div class=fl1></div>${bar}`}
-else if(s.t=='tax'){cls='sp tx0';body=`${ic}<div class=tx>${s.pct?s.pct+'%':F(s.pr)}</div>${nm}`}
+else if(s.t=='tax'||s.t=='ref'){cls='sp tx0';body=`${ic}<div class=tx${s.t=='ref'?' style="color:#7be3a0"':''}>${s.t=='ref'?'+'+F(s.pr):s.pct?s.pct+'%':F(s.pr)}</div>${nm}`}
 else{cls='sp';body=`${ic}${nm}`}
 return `<div class="sq ${sd} ${cls}${o>=0?' ow':''}" data-i=${i} data-o=${o} style="${st}${o>=0?`;--oc:${COL[o]}`:''}"><div class=in>${body}</div></div>`}
 function draw(){if(!G){menu();return}
@@ -585,7 +667,7 @@ const t1=window.trd;window.trd=function(){t1.apply(this,arguments);const m=$('#t
 const d1=window.draw;window.draw=function(){d1.apply(this,arguments);if(ROOM&&G&&G.ps){const me=ME>=0?G.ps[ME]:null;$('#p').insertAdjacentHTML('afterbegin',`<div class=box style="border-top:4px solid ${me?me.c:'#888'}">${me?'You: <b>'+me.n+'</b>'+(G.cur===ME&&G.win==null?' — your turn!':''):'Spectator'}</div>`)}};
 const s1=window.start;window.start=function(n){s1(n);G.trl=[];TSEL=null;if(ROOM){G.ps.forEach((q,k)=>{if(SEATS[k])q.n=String(SEATS[k].name).replace(/[<>&"'`\\]/g,'')})}L('Turn order: '+G.ord.map(k=>G.ps[k].n).join(' → '));draw()};
 function onSnap(s){const d=s.data();if(!d)return;SEATS=Object.values(d.seats||{}).sort((a,b)=>a.t-b.t);HOST=d.host;ME=SEATS.findIndex(x=>x.id===UID);SEATS.forEach((x,k)=>{if(x.c)COL[k]=x.c});setTimeout(()=>{if($('#pk'))pkRender()},0);
-BIDS=d.bids||{};if(d.st){if(d.v===LV)return;LV=d.v;if(d.by===UID&&G)return;const had=G&&G.au,n=JSON.parse(d.st),keep=G&&G.trl&&ME>=0?G.trl.filter(t=>!t.s&&t.a===ME):[];if(!G||G.ps.length!=n.ps.length)$('#tl').innerHTML='';G=n;G.busy=G.mvg=false;G.trl=G.trl||[];keep.forEach(k=>{if(!G.trl.some(x=>x.id===k.id))G.trl.push(k)});REMOTE=1;try{tauto();draw();const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('#tm')))trd();aud()}finally{REMOTE=0}if(had&&!G.au)toast(G.log[0])}else if(!G)draw()}
+BIDS=d.bids||{};if(d.st){if(d.v===LV)return;LV=d.v;if(d.by===UID&&G)return;const had=G&&G.au,n=JSON.parse(d.st),keep=G&&G.trl&&ME>=0?G.trl.filter(t=>!t.s&&t.a===ME):[];if(!G||G.ps.length!=n.ps.length)$('#tl').innerHTML='';G=n;if((G.map||0)!==MAPI)setMap(G.map||0);G.busy=G.mvg=false;G.trl=G.trl||[];keep.forEach(k=>{if(!G.trl.some(x=>x.id===k.id))G.trl.push(k)});REMOTE=1;try{tauto();draw();const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('#tm')))trd();aud()}finally{REMOTE=0}if(had&&!G.au)toast(G.log[0])}else if(!G)draw()}
 const PCOL=['#c5e04d','#fdc335','#fd8a35','#c04a47','#5b95dc','#7fe4f4','#0e9a85','#7be34d','#946b57','#c63d9e','#ff75a1','#8461d8'];
 let PKSEL=null;
 const pkTaken=()=>SEATS.filter(s=>s.c&&s.id!==UID).map(s=>s.c);
@@ -646,21 +728,21 @@ const trd1=window.trd;window.trd=function(){const r=trd1.apply(this,arguments);t
 /* ---- train travel ---- */
 const RRL=()=>S.map((s,i)=>s.t=='r'?i:-1).filter(i=>i>=0);
 function trvOpts(p){if(!G||!p||G.rt!==p.pos||G.ph!='end'||G.mg[p.pos]||G.own[p.pos]!==G.cur)return[];const R=RRL(),n=R.length,a=R.indexOf(p.pos);return R.filter(i=>i!==p.pos&&G.own[i]===G.cur&&!G.mg[i]).map(i=>{const d=(R.indexOf(i)-a+n)%n;return{i,c:50*d}})}
-function trvBox(q,k){if(!q||q.out||k!==G.cur||G.win!=null||G.au||G.busy||!trvOpts(q).length)return '';return '<div class=box><div class=bt>Train travel</div><button class=btn style="margin:6px 0 0;width:100%" onclick="trvAsk()">🚆 Travel by train</button></div>'}
+function trvBox(q,k){if(!q||q.out||k!==G.cur||G.win!=null||G.au||G.busy||!trvOpts(q).length)return '';return '<div class=box><div class=bt>'+(G.map==1?'Air travel':'Train travel')+'</div><button class=btn style="margin:6px 0 0;width:100%" onclick="trvAsk()">'+(G.map==1?'✈️ Travel by plane':'🚆 Travel by train')+'</button></div>'}
 let TVSEL=-1;
 function trvRender(){const p=cp(),o=trvOpts(p);let e=$('#tv');if(!o.length){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='tv';document.body.appendChild(e)}if(!o.some(x=>x.i===TVSEL))TVSEL=o[0].i;const c=o.find(x=>x.i===TVSEL).c,ok=p.m>=c;
 e.innerHTML='<div class=pkb><div class=pkt>Where do you want to travel?</div>'+o.map(x=>`<button class="tvo${x.i===TVSEL?' on':''}" onclick="trvPick(${x.i})"><span>${S[x.i].n}</span><b>${F(x.c)}</b></button>`).join('')+'<div style="margin:14px 0 12px;font-size:13px">'+(ok?'Pay '+F(c)+' to travel to '+S[TVSEL].n+'?':'You need at least '+F(c)+' in cash')+'</div><button class=pkj '+(ok?'':'disabled style="opacity:.4"')+' onclick="trvDo()">Confirm</button><button class=pkx onclick="trvNo()">Cancel</button></div>'}
 function trvAsk(){if(!G||G.busy||G.au||G.win!=null)return;if(!trvOpts(cp()).length)return;TVSEL=-1;trvRender()}
 function trvPick(i){TVSEL=i;trvRender()}
 function trvNo(){const e=$('#tv');if(e)e.remove()}
-function trvDo(){const p=cp(),o=trvOpts(p).find(x=>x.i===TVSEL);trvNo();if(!o||G.busy||G.au||G.win!=null||p.m<o.c)return;const f=S[p.pos].n,st=(o.i-p.pos+44)%44;pay(p,o.c);G.tv=1;G.rt=-1;L('🚆 '+p.n+' took the train from '+f+' to '+S[o.i].n+' for '+F(o.c));draw();mv(st)}
+function trvDo(){const p=cp(),o=trvOpts(p).find(x=>x.i===TVSEL);trvNo();if(!o||G.busy||G.au||G.win!=null||p.m<o.c)return;const f=S[p.pos].n,st=(o.i-p.pos+NS)%NS;pay(p,o.c);G.tv=1;G.rt=-1;L((G.map==1?'✈️ '+p.n+' took a flight from ':'🚆 '+p.n+' took the train from ')+f+' to '+S[o.i].n+' for '+F(o.c));draw();mv(st)}
 gate(()=>G.cur,['trvAsk','trvPick','trvDo']);
 /* ---- casino cards ---- */
 const casOwner=()=>{const o=G.own[IX('Casino')];return o>=0&&G.ps[o]&&!G.ps[o].out?o:-1};
-const casWT=()=>casOwner()<0?'You won $100 at the casino! The bank pays you':'You won $100 at the casino! The casino owner pays you';
-const casLT=()=>casOwner()<0?'You lost $50 at the casino! Pay $50 to the bank':'You lost $150 at the casino! Pay the casino owner';
-function casWin(p){const o=casOwner();if(o<0)p.m+=100;else if(G.ps[o]===p)L(p.n+' owns the casino, so no payment is needed');else pay(G.ps[o],100,p)}
-function casLose(p){const o=casOwner();if(o<0)pay(p,50);else if(G.ps[o]===p)L(p.n+' owns the casino, so no payment is needed');else pay(p,150,G.ps[o])}
+const casWT=()=>casOwner()<0?'You walked past the casino, but it has no owner, so nobody pays anything':'You won $100 at the casino! The casino owner pays you';
+const casLT=()=>casOwner()<0?'You walked past the casino, but it has no owner, so nobody collects anything':'You lost $150 at the casino! Pay the casino owner';
+function casWin(p){const o=casOwner();if(o<0)L('The casino has no owner, so nothing is paid');else if(G.ps[o]===p)L(p.n+' owns the casino, so no payment is needed');else pay(G.ps[o],100,p)}
+function casLose(p){const o=casOwner();if(o<0)L('The casino has no owner, so nothing is paid');else if(G.ps[o]===p)L(p.n+' owns the casino, so no payment is needed');else pay(p,150,G.ps[o])}
 /* ---- hospital: illness payments and addiction treatment ---- */
 const hosOwner=()=>{const o=G.own[IX('Hospital')];return o>=0&&G.ps[o]&&!G.ps[o].out?o:-1};
 function hosPay(p,a){const o=hosOwner();if(o<0)pay(p,a);else if(G.ps[o]===p)L(p.n+' owns the hospital, so no payment is needed');else pay(p,a,G.ps[o])}
@@ -696,6 +778,18 @@ async function aexp(){const a=G&&G.au;if(!a)return;const key=a.id+':'+a.n;if(AEX
 setInterval(()=>{const a=G&&G.au;if(!a){AID=null;return}const key=a.id+':'+(a.h?0:a.n);if(key!==AID){AID=key;AEND=Date.now()+(a.h?20000:10000)}if(a.h&&!ROOM)return;const left=Math.max(0,AEND-Date.now()),e=$('#at');if(e)e.textContent=Math.ceil(left/1000).toLocaleString('en-US');const bf=$('#bf');if(bf)bf.style.width=(left/(a.h?20000:10000)*100)+'%';if(left<=0&&Date.now()-AEND>=(ROOM&&ME!==G.cur?1500:0))aexp()},250);
 const SVG=b=>`<svg viewBox="0 0 24 24" width="1em" height="1em">${b}</svg>`,FL=b=>SVG(`<clipPath id=fcp><circle cx=12 cy=12 r=11.5 /></clipPath><g clip-path="url(#fcp)">${b}</g><circle cx=12 cy=12 r=11.5 fill=none stroke="#fff6" />`),RC3=(a,b,c,v)=>v?`<rect width=8 height=24 fill="${a}"/><rect x=8 width=8 height=24 fill="${b}"/><rect x=16 width=8 height=24 fill="${c}"/>`:`<rect width=24 height=8 fill="${a}"/><rect y=8 width=24 height=8 fill="${b}"/><rect y=16 width=24 height=8 fill="${c}"/>`;
 Object.assign(GF,{br:FL('<rect width=24 height=24 fill="#006a4e"/><circle cx=11 cy=12 r=6 fill="#f42a41"/>'),lb:FL(RC3('#74acdf','#fff','#74acdf')+'<circle cx=12 cy=12 r=2.5 fill="#f6b40e" stroke="#85340a" stroke-width=.5 />'),pk:FL('<rect width=24 height=24 fill="#fff"/><circle cx=12 cy=12 r=6 fill="#bc002d"/>'),or:FL(RC3('#ff9933','#fff','#138808')+'<circle cx=12 cy=12 r=3 fill=none stroke="#000080" stroke-width=.8 /><path d="M12 12l3.00 0.00M12 12l2.60 1.50M12 12l1.50 2.60M12 12l0.00 3.00M12 12l-1.50 2.60M12 12l-2.60 1.50M12 12l-3.00 0.00M12 12l-2.60 -1.50M12 12l-1.50 -2.60M12 12l-0.00 -3.00M12 12l1.50 -2.60M12 12l2.60 -1.50" stroke="#000080" stroke-width=.4 />'),rd:FL(RC3('#0055a4','#fff','#ef4135',1)),yl:FL('<rect width=24 height=24 fill=#aa151b /><rect y=6 width=24 height=12 fill=#f1bf00 /><rect x=6.5 y=9 width=4.2 height=6 rx=.9 fill=#aa151b stroke=#8a6a00 stroke-width=.5 />'),gr:FL('<rect width=24 height=24 fill="#012169"/><path d="M0 0L13 12M13 0L0 12" stroke="#fff" stroke-width=2.6 /><path d="M0 0L13 12M13 0L0 12" stroke="#e4002b" stroke-width=1 /><path d="M6.5 0V12M0 6H13" stroke="#fff" stroke-width=3.8 /><path d="M6.5 0V12M0 6H13" stroke="#e4002b" stroke-width=2.2 /><polygon points="6.50,14.10 7.16,16.12 9.16,15.38 7.99,17.16 9.81,18.26 7.70,18.45 7.98,20.56 6.50,19.03 5.02,20.56 5.30,18.45 3.19,18.26 5.01,17.16 3.84,15.38 5.84,16.12" fill="#fff"/><polygon points="17.50,3.30 17.83,4.31 18.83,3.94 18.25,4.83 19.16,5.38 18.10,5.48 18.24,6.53 17.50,5.76 16.76,6.53 16.90,5.48 15.84,5.38 16.75,4.83 16.17,3.94 17.17,4.31" fill="#fff"/><polygon points="15.00,9.30 15.33,10.31 16.33,9.94 15.75,10.83 16.66,11.38 15.60,11.48 15.74,12.53 15.00,11.77 14.26,12.53 14.40,11.48 13.34,11.38 14.25,10.83 13.67,9.94 14.67,10.31" fill="#fff"/><polygon points="20.50,7.80 20.83,8.81 21.83,8.44 21.25,9.33 22.16,9.88 21.10,9.98 21.24,11.03 20.50,10.27 19.76,11.03 19.90,9.98 18.84,9.88 19.75,9.33 19.17,8.44 20.17,8.81" fill="#fff"/><polygon points="17.50,17.10 17.87,18.23 18.99,17.82 18.33,18.81 19.35,19.42 18.17,19.53 18.32,20.71 17.50,19.86 16.68,20.71 16.83,19.53 15.65,19.42 16.67,18.81 16.01,17.82 17.13,18.23" fill="#fff"/><polygon points="18.80,12.10 19.04,12.67 19.66,12.72 19.19,13.13 19.33,13.73 18.80,13.40 18.27,13.73 18.41,13.13 17.94,12.72 18.56,12.67" fill="#fff"/>'),bl:FL([...Array(7)].map((_,i)=>`<rect y="${i*24/7}" width=24 height="${24/7+.1}" fill="${i%2?'#fff':'#b22234'}"/>`).join('')+'<rect width=12 height=13.7 fill="#3c3b6e"/>')});
+/* ===== Map 2 flags ===== */
+const STAR=(cx,cy,R,r=R*.4)=>[...Array(10)].map((_,i)=>{const a=(-90+i*36)*Math.PI/180,d=i%2?r:R;return (cx+d*Math.cos(a)).toFixed(2)+','+(cy+d*Math.sin(a)).toFixed(2)}).join(' ');
+Object.assign(GF,{
+tr:FL('<rect width=24 height=24 fill="#e30a17"/><circle cx=9.6 cy=12 r=5.2 fill="#fff"/><circle cx=11 cy=12 r=4.2 fill="#e30a17"/><polygon points="'+STAR(14.6,12,2.7)+'" fill="#fff"/>'),
+ro:FL(RC3('#002b7f','#fcd116','#ce1126',1)),
+it:FL(RC3('#009246','#fff','#ce2b37',1)),
+de:FL(RC3('#000','#dd0000','#ffce00')),
+uk:FL('<rect width=24 height=24 fill="#012169"/><path d="M0 0L24 24M24 0L0 24" stroke="#fff" stroke-width=4.4 /><path d="M0 0L24 24M24 0L0 24" stroke="#c8102e" stroke-width=1.6 /><path d="M12 0V24M0 12H24" stroke="#fff" stroke-width=7 /><path d="M12 0V24M0 12H24" stroke="#c8102e" stroke-width=4 />'),
+ie:FL(RC3('#169b62','#fff','#ff883e',1)),
+cn:FL('<rect width=24 height=24 fill="#de2910"/><polygon points="'+STAR(7,7.2,3.6)+'" fill="#ffde00"/><polygon points="'+STAR(12.6,3.2,1.1)+'" fill="#ffde00"/><polygon points="'+STAR(14.6,6,1.1)+'" fill="#ffde00"/><polygon points="'+STAR(14.6,9.4,1.1)+'" fill="#ffde00"/><polygon points="'+STAR(12.6,12.2,1.1)+'" fill="#ffde00"/>')
+});
+
 const BOLT=SVG('<path d="M13.5 2L5 13.5h6L10 22l9-12h-6.2z" fill="#facc15" stroke="#a16207" stroke-width="1.2" stroke-linejoin="round"/>'),TAP=SVG('<path d="M12 2C9.2 6.2 5.8 9.6 5.8 13.8a6.2 6.2 0 0012.4 0C18.2 9.6 14.8 6.2 12 2z" fill="#38bdf8" stroke="#075985" stroke-width=1.2 stroke-linejoin=round /><path d="M12 2C10.6 5 8.4 7.4 7.2 10c3 1.2 7.6 1.2 9.6 0C15.6 7.4 13.4 5 12 2z" fill="#7dd3fc"/><path d="M8.9 14.2a3.2 3.2 0 002.5 3" stroke="#e0f2fe" stroke-width=1.6 fill=none stroke-linecap=round /><circle cx=9.6 cy=11.8 r=1.1 fill="#fff"/><path d="M2 21.4c2.2-1.6 4.4-1.6 6.6 0s4.4 1.6 6.6 0 4.4-1.6 6.6 0" stroke="#22d3ee" stroke-width=1.7 fill=none stroke-linecap=round /><path d="M2 23c2.2-1.2 4.4-1.2 6.6 0s4.4 1.2 6.6 0 4.4-1.2 6.6 0" stroke="#0ea5e9" stroke-width=1.1 fill=none stroke-linecap=round opacity=.7 />');
 Object.assign(IC,{relax:SVG('<circle cx=12 cy=5 r=3 fill="#a7f3d0"/><path d="M12 9c-2.6 0-3.6 2-4.2 4.6L4 17.2l1.6 1.6 4.6-3.4V17h3.6v-1.6l4.6 3.4 1.6-1.6-3.8-3.6C15.6 11 14.6 9 12 9z" fill="#34d399"/><path d="M3.5 20.5c3-2.6 6-2.6 8.5-.6 2.5-2 5.5-2 8.5.6-3 2-6 2-8.5.8-2.500 1.200-5.500 1.200-8.5-.8z" fill="#6ee7b7"/>'),go:SVG('<path d="M3 12h13M11 5l8 7-8 7" fill=none stroke="#4ade80" stroke-width=3 stroke-linecap=round stroke-linejoin=round />'),jail:SVG('<rect x=3 y=4 width=18 height=16 rx=2 fill="#3b372f" stroke="#c4b5fd" stroke-width=1.5 /><path d="M8 4v16M12 4v16M16 4v16" stroke="#c4b5fd" stroke-width=1.6 />'),gj:SVG('<path d="M12 2.5c-4.7 0-8 3-8 7.2 0 2.5 1.2 4.3 3 5.4V19h10v-3.9c1.8-1.1 3-2.9 3-5.4 0-4.2-3.3-7.2-8-7.2z" fill="#f3f0ff"/><circle cx=8.8 cy=10.5 r=2.2 fill="#252c3a"/><circle cx=15.2 cy=10.5 r=2.2 fill="#252c3a"/><path d="M12 13l-1.2 2.4h2.4z" fill="#252c3a"/><path d="M9.5 19v2.3M12 19v2.3M14.5 19v2.3" stroke="#f3f0ff" stroke-width=1.6 />'),cc:SVG('<rect x=2.5 y=9 width=19 height=11 rx=2 fill="#e88a1a" stroke="#7a3d05" stroke-width=1.3 /><path d="M2.5 11V8a5 5 0 015-5h9a5 5 0 015 5v3z" fill="#f5a83a" stroke="#7a3d05" stroke-width=1.3 /><rect x=10 y=10 width=4 height=5 rx=1 fill="#fde68a" stroke="#7a3d05" />'),ch:SVG('<defs><linearGradient id=qg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#ff9ad5"/><stop offset=1 stop-color="#c026d3"/></linearGradient></defs><path d="M8 8.5a4 4 0 118 0c0 2.5-4 2.8-4 6" fill=none stroke="url(#qg)" stroke-width=3.2 stroke-linecap=round /><circle cx=12 cy=19.5 r=1.9 fill="url(#qg)"/>'),park:SVG('<path d="M12 21c0-6 .5-9 1.5-12" stroke="#a16207" stroke-width=2 fill=none stroke-linecap=round /><path d="M13.5 9C10 4 5 5.5 3.5 8.5 7 6.5 10 8 13.5 9zM13.5 9c1-5 6-6 8-3.5-3.5-.5-6 .5-8 3.5zM13.5 9C16 12 20 12 21 15c-3-1.5-5.5-2-7.5-6zM13.5 9c-3 2-4.5 5-4 7.5 1-3.5 2.5-5 4-7.5z" fill="#34d399"/><ellipse cx=12 cy=21.5 rx=7 ry=1.5 fill="#fde68a"/>'),tax:SVG('<circle cx=12 cy=12 r=9 fill="#fbbf24" stroke="#92400e" stroke-width=1.5 /><text x=12 y=16.5 text-anchor=middle font-size=12 font-weight=700 fill="#92400e">$</text>'),r:SVG('<rect x=9.5 y=0.8 width=5 height=2.2 rx=1.1 fill="#fbbf24" stroke="#92400e" stroke-width=.7 /><rect x=4 y=2.6 width=16 height=15.4 rx=4.2 fill="#ef4444" stroke="#7f1d1d" stroke-width=1.2 /><rect x=4.6 y=13.2 width=14.8 height=1.9 fill="#fde047"/><rect x=6.4 y=5 width=11.2 height=6.2 rx=1.9 fill="#bae6fd" stroke="#0c4a6e" stroke-width=1 /><path d="M12 5v6.2M6.4 8.1h11.2" stroke="#0c4a6e" stroke-width=.8 /><circle cx=8 cy=16.2 r=1.35 fill="#fef08a" stroke="#a16207" stroke-width=.7 /><circle cx=16 cy=16.2 r=1.35 fill="#fef08a" stroke="#a16207" stroke-width=.7 /><path d="M6.5 22.4l1.7-4M17.5 22.4l-1.7-4" stroke="#64748b" stroke-width=1.9 stroke-linecap=round /><path d="M2.5 22.6h19" stroke="#94a3b8" stroke-width=1.7 stroke-linecap=round />')});
 Object.assign(IC,{
@@ -1257,7 +1351,7 @@ function saR(){let m=$('#sam');if(!m){m=document.createElement('div');m.id='sam'
  h=`<b>🔨 ${SAM.h?'Hidden':'Normal'} auction</b><div class=log style="margin:6px 0">Choose the property to auction</div><div style="max-height:50vh;overflow:auto">${rows}</div><button class=btn ${SAM.sel<0?'disabled':''} onclick=saConfirm()>Confirm</button><button class="btn g" onclick=saBack()>Back</button><button class="btn g" onclick=saX()>Cancel</button>`}
  m.innerHTML=`<div class=pzb>${h}</div>`}
 function saGo(i,h){const v=viewer(),e=saWhy();if(e){toast(e);return}
- if(!Number.isInteger(i)||i<0||i>43||!saOk(i,v)){toast('This property cannot be auctioned');return}
+ if(!Number.isInteger(i)||i<0||i>=NS||!saOk(i,v)){toast('This property cannot be auctioned');return}
  if(G.saTn!==(G.tn||0)){G.saTn=G.tn||0;G.saN=0}G.saN++;const hid=!!h;
  G.au={i,h:hid,al:(G.ord||G.ps.map((q,k)=>k)).filter(k=>!G.ps[k].out&&k!==v),bid:0,who:-1,t:v,pass:[],bids:{},p:v,sec:20,n:0,id:Date.now(),sl:v};
  L('🔨 '+G.ps[v].n+' put '+S[i].n+' up for '+(hid?'a hidden ':'an ')+'auction');aud();trd();draw()}
@@ -1270,9 +1364,9 @@ function saGo(i,h){const v=viewer(),e=saWhy();if(e){toast(e);return}
 </script>
 <script>
 /* ===== Cost of living demand (owner of both utility companies) ===== */
-let DMC=false;const DM_FEE=75,DM_CD=8,DM_SD=3;
+let DMC=false;const DM_FEE=75,DM_CD=10,DM_SD=3;
 const dmUt=()=>S.map((s,i)=>s.t=='u'?i:-1).filter(i=>i>=0);
-const dmBoth=v=>dmUt().every(i=>G.own[i]===v);
+const dmBoth=v=>dmUt().length>0&&dmUt().every(i=>G.own[i]===v);
 function dmWhy(){const v=viewer();if(!G||!G.ps)return 'No game';if(G.win!=null)return 'The game is over';if(v<0||!G.ps[v]||G.ps[v].out)return 'Only players in the game can do this';if(!dmBoth(v))return 'You need to own both utility companies';if(dmUt().some(i=>G.mg[i]))return 'Both companies must be out of mortgage';if(G.cur!==v)return 'You can only do this during your own turn';if(G.busy||G.au)return 'Please wait...';if(G.dm)return 'A demand is already in progress';if(G.ps[v].dcd>0)return 'Cooldown: available in '+G.ps[v].dcd+' of your turns';return ''}
 function dmBox(q,k){if(!q||q.out||G.win!=null||!dmBoth(k))return '';const e=dmWhy(),note=q.dcd>0?'Cooldown: '+q.dcd+' of your turns left':dmUt().some(i=>G.mg[i])?'Both companies must be out of mortgage':'';
  return `<div class=box><button type=button class="btn dmb" ${e?'disabled':''} onclick=dmAsk()>${BOLT}${TAP}<span>Demand cost of living<small>Every other player pays you ${F(DM_FEE)}</small></span></button>${note?`<div class=log style="text-align:center;margin-top:6px">${note}</div>`:''}</div>`}
@@ -1322,7 +1416,7 @@ W('roll',function(){if(G.dm&&G.dm.p.includes(ME)){DMH=null;dmUI();toast('Choose 
 window.onEv=function(x){if(!G||!G.ps)return;
  if(x.t=='rs'){if(I(x.a)&&x.a>=1&&x.a<=6&&I(x.b)&&x.b>=0&&x.b<=6)diceToss(x.a,x.b)}
  else if(x.t=='dc'){G.d=[x.a,x.b]}
- else if(x.t=='m'){const q=G.ps[x.k];if(!q||![x.from,x.n,x.sm].every(I)||!x.n||Math.abs(x.n)>44||x.from<0||x.from>43||x.sm<50||x.sm>600)return;G.cur=x.k;q.pos=((x.from+x.n)%44+44)%44;glMove(x.k,x.from,x.n,x.sm)}
+ else if(x.t=='m'){const q=G.ps[x.k];if(!q||![x.from,x.n,x.sm].every(I)||!x.n||Math.abs(x.n)>NS||x.from<0||x.from>=NS||x.sm<50||x.sm>600)return;G.cur=x.k;q.pos=((x.from+x.n)%NS+NS)%NS;glMove(x.k,x.from,x.n,x.sm)}
  else if(x.t=='c'){N.conn=x.on||{};markConn()}};
 window.markConn=function(){if(!G||!G.ps||!ROOM)return;const on=window.connOn()||{};document.querySelectorAll('#p .pl').forEach((el,i)=>{const k=el.dataset.k!=null?+el.dataset.k:i,b=el.querySelector('.pi b');if(!b)return;const bad=on[k]===false,sp=b.querySelector('.off');if(bad&&!sp)b.insertAdjacentHTML('beforeend','<span class=off> 🔴</span>');else if(!bad&&sp)sp.remove()})};
 /* players list is shown in turn order (first player at the top), whatever the seat order was */
@@ -1361,13 +1455,13 @@ const ACT={
  bankrupt:(s,a)=>T(a[0]===s&&!G.busy),
  jp:s=>T(G.cur===s&&G.ph=='roll'&&idle()&&P(s).j&&P(s).m>=50),
  jc:s=>T(G.cur===s&&G.ph=='roll'&&idle()&&P(s).j&&P(s).f>0),
- hb:(s,a)=>T(G.cur===s&&idle()&&I(a[0])&&a[0]>=0&&a[0]<44&&(a[1]===1||a[1]===-1)),
- mort:(s,a)=>T(G.cur===s&&idle()&&I(a[0])&&a[0]>=0&&a[0]<44),
+ hb:(s,a)=>T(G.cur===s&&idle()&&I(a[0])&&a[0]>=0&&a[0]<NS&&(a[1]===1||a[1]===-1)),
+ mort:(s,a)=>T(G.cur===s&&idle()&&I(a[0])&&a[0]>=0&&a[0]<NS),
  abid:(s,a)=>T(G.au&&!G.au.h&&[2,10,100].includes(a[0])),
  trvDo:(s,a,c)=>T(G.cur===s&&idle()&&I(c.tv)),
  trtDo:s=>T(G.cur===s&&idle()),
  dmGo:s=>T(G.cur===s&&idle()),dmAns:(s,a)=>T(a[0]===s&&typeof a[1]=='boolean'),
- saGo:(s,a)=>T(G.cur===s&&idle()&&I(a[0])&&a[0]>=0&&a[0]<44&&typeof a[1]=='boolean'),
+ saGo:(s,a)=>T(G.cur===s&&idle()&&I(a[0])&&a[0]>=0&&a[0]<NS&&typeof a[1]=='boolean'),
  trOk:(s,a,c)=>{const t=off(c);return T(t&&t.b===s&&!G.au)},
  trNo:(s,a,c)=>{const t=off(c);return T(t&&t.b===s&&!G.au)},
  trEd:(s,a,c)=>{const t=off(c);return T(t&&t.b===s&&!G.au)},
@@ -1399,7 +1493,7 @@ function hostSend(seat,pl){if(!pl||typeof pl!='object')return 'Invalid offer';if
   ao:pl.ao.map(x=>({amt:Math.floor(x.amt),r:Math.floor(x.r),p:x.p})),bo:pl.bo.map(x=>({amt:Math.floor(x.amt),r:Math.floor(x.r),p:x.p})),
   ax:pl.ax.map(x=>({i:x.i,n:x.n})),bx:pl.bx.map(x=>({i:x.i,n:x.n}))};
  const all=[...t.ap,...t.bp,...t.ax.map(x=>x.i),...t.bx.map(x=>x.i)];
- if(all.some(i=>i<0||i>43||!BUY(S[i].t)))return 'Invalid property';
+ if(all.some(i=>i<0||i>=NS||!BUY(S[i].t)))return 'Invalid property';
  if(!all.length&&!t.am&&!t.bm&&!t.ao.length&&!t.bo.length&&!t.ac.length&&!t.bc.length)return 'Empty offer';
  if([...t.ap,...t.bp].some(i=>trBl(i)))return 'Properties with houses cannot be traded';
  const w=trWhy(t);if(w)return w;t.sn=trSnap(t);G.trl=G.trl||[];G.trl.push(t);return ''}
@@ -1469,7 +1563,7 @@ const nw=k=>{const q=G.ps[k];if(q.out)return 0;let v=q.m;S.forEach((s,i)=>{if(G.
 const Z=()=>Array(G.ps.length).fill(0);
 function snap(){const x=G.sx,n=G.ps.length,r=[x.tn];for(let k=0;k<n;k++)r.push(G.ps[k].out?0:Math.round(G.ps[k].m));for(let k=0;k<n;k++)r.push(nw(k));x.h.push(r);if(x.h.length>500)x.h=x.h.filter((_,i)=>i%2==0||i==x.h.length-1)}
 function SX(){if(!G||!G.ps)return null;const n=G.ps.length;
- if(!G.sx||G.sx.n!==n){G.sx={n,t0:Date.now(),tn:0,h:[],out:{},fin:0,big:null,rolls:Z(),dbl:Z(),pips:Z(),jv:Z(),jt:Z(),jc:Z(),jg:Z(),j3:Z(),vg:Z(),vn:Z(),vf:Z(),rp:Z(),rr:Z(),pp:Z(),pg:Z(),bp:Z(),cd:Z(),ad:Z(),lp:Z(),st:Z(),mg:Z(),hb:Z(),sv:G.ps.map(()=>Array(44).fill(0))};snap()}
+ if(!G.sx||G.sx.n!==n){G.sx={n,t0:Date.now(),tn:0,h:[],out:{},fin:0,big:null,rolls:Z(),dbl:Z(),pips:Z(),jv:Z(),jt:Z(),jc:Z(),jg:Z(),j3:Z(),vg:Z(),vn:Z(),vf:Z(),rp:Z(),rr:Z(),pp:Z(),pg:Z(),bp:Z(),cd:Z(),ad:Z(),lp:Z(),st:Z(),mg:Z(),hb:Z(),sv:G.ps.map(()=>Array(NS).fill(0))};snap()}
  return G.sx}
 function finish(){const x=SX();if(x&&!x.fin){x.tn++;snap();x.fin=Date.now()}}
 function wrap(name,pre,post){const o=window[name];if(typeof o!=='function')return;window[name]=function(){let c;try{c=pre&&pre.apply(this,arguments)}catch(e){console.error(e)}const r=o.apply(this,arguments);try{post&&post.call(this,c,arguments)}catch(e){console.error(e)}return r}}
@@ -1482,7 +1576,7 @@ wrap('card',()=>{const x=SX();x.cd[G.cur]++;inC=1},()=>{inC=0});
 wrap('pay',(p,a,to)=>{if(!(a>0))return;const x=SX(),k=G.ps.indexOf(p);if(k<0)return;let t=-1,why='bank';
  if(to){t=G.ps.indexOf(to);why='player';x.pp[k]+=a;if(t>=0)x.pg[t]+=a;if(inL&&!inC&&k===G.cur){why='rent';x.rp[k]+=a;if(t>=0)x.rr[t]+=a}}else x.bp[k]+=a;
  if(!x.big||a>x.big.a)x.big={a,k,t,w:why}});
-wrap('mv',n=>{const x=SX(),k=G.cur,p=cp();n=+n||0;x.st[k]+=Math.abs(n);if(n>0)x.lp[k]+=Math.floor((p.pos+n)/44)});
+wrap('mv',n=>{const x=SX(),k=G.cur,p=cp();n=+n||0;x.st[k]+=Math.abs(n);if(n>0)x.lp[k]+=Math.floor((p.pos+n)/NS)});
 wrap('rollDone',(a,b)=>{const x=SX(),k=G.cur,p=cp(),c=(p.me?10:0)+(p.co?15:0);x.rolls[k]++;if(a==b)x.dbl[k]++;x.pips[k]+=a+b;x.ad[k]+=c;return{k,p,j:p.j}},c=>{const x=G.sx;if(c.j&&c.p.j)x.jt[c.k]++;if(!c.j&&c.p.j){x.jv[c.k]++;x.j3[c.k]++}});
 wrap('mort',i=>({i,m:G.mg[i],k:G.cur}),c=>{if(!c.m&&G.mg[c.i])G.sx.mg[c.k]++});
 wrap('hb',()=>({s:G.hs.reduce((a,v)=>a+v,0),k:G.cur}),c=>{const d=G.hs.reduce((a,v)=>a+v,0)-c.s;if(d>0)G.sx.hb[c.k]+=d});
@@ -1539,7 +1633,7 @@ function awards(){const x=G.sx,n=G.ps.length,P=G.ps,A=[];AW=[];
  if(pk)add('🤑','Peak Wealth',pk.k,`hit a net worth of ${F(pk.v)} on turn ${pk.t}`,'It was all downhill from there (maybe).');
  if(lw)add('📉','Rock Bottom',lw.k,`dropped to ${F(lw.v)} in cash on turn ${lw.t}`,lw.v<0?'Officially in debt. Ouch.':'Pockets full of lint.');
  if(x.cp){if(t=top(x.cw))add('🎰','High Roller',t.k,`wagered ${F(t.v)} across ${pl(x.cp[t.k],'casino game')}`,'The house thanks you.');if(t=top(x.cn))add('🤑','Casino Royalty',t.k,`walked away ${F(t.v)} up from the tables`,'Quit while ahead? Never.');if(t=top(x.cn.map(v=>-v)))add('📉','Broke at the Tables',t.k,`lost ${F(t.v)} gambling`,'Should have skipped the slots.')}
- const tot=Array(44).fill(0);let hb=null;x.sv.forEach((a,k)=>a.forEach((v,i)=>{tot[i]+=v;if(v>0&&(!hb||v>hb.v))hb={k,i,v}}));
+ const tot=Array(NS).fill(0);let hb=null;x.sv.forEach((a,k)=>a.forEach((v,i)=>{tot[i]+=v;if(v>0&&(!hb||v>hb.v))hb={k,i,v}}));
  const mi=tot.indexOf(Math.max(...tot));if(tot[mi]>0)add('📍','Hot Spot',null,`${esc(S[mi].n)} was landed on ${pl(tot[mi],'time')}`,"Everybody's favourite stop.");
  if(hb&&hb.v>1)add('🔁','Creature of Habit',hb.k,`landed on ${esc(S[hb.i].n)} ${pl(hb.v,'time')}`,'Maybe just move in?');
  if(x.big)add('💥','Biggest Single Payment',x.big.k,`paid ${F(x.big.a)} ${x.big.t>=0?'to '+esc(P[x.big.t].n):'to the bank'}${x.big.w=='rent'?' in rent':''}`,'That one stung.');
@@ -1688,21 +1782,13 @@ window.gsShare=function(){try{
 })();
 </script>
 <script>
-/* ===== City "stereotype fees": a small extra charge ($1-$5) paid ONLY by the player who owns that city when they land on it. Visitors pay nothing. ===== */
+/* ===== Delhi pollution fee: once Delhi is owned, EVERY player who lands on it (the owner too) pays $5 to the bank. No other city has any extra fee. ===== */
 (function(){
-const FEES={
- 'Chittagong':['🚢','got stuck in port traffic',2],'Dhaka':['🛺','sat in rickshaw gridlock',3],
- 'Buenos Aires':['🥩','blew money on steak and tango night',4],'Tucumán':['🥟','could not resist the empanadas',2],'Chubut':['💨','was blown around by the Patagonian gale',1],
- 'Kolkata':['🍬','binged on rosogolla',3],'Delhi':['😷','breathed the Delhi pollution',5],
- 'Osaka':['🐙','binged on takoyaki',3],'Kyoto':['⛩️','left a temple donation',2],'Tokyo':['🚆','got squeezed in the rush hour',4],
- 'Madrid':['😴','found everything shut for siesta',2],'Barcelona':['🕵️','got pickpocketed',5],'Valencia':['🎆','paid for the Las Fallas fireworks',3],
- 'Paris':['☕','paid for an overpriced café and a rude waiter',5],'Nice':['🏖️','ran up a Riviera beach-club tab',4],'Marseille':['✊','was caught in a dockworkers\' strike',2],
- 'Brisbane':['🐸','was invaded by cane toads',2],'Sydney':['⛵','paid the harbour-view tax',5],'Melbourne':['☕','needed a flat white fix',3],
- 'Los Angeles':['🚗','sat in freeway gridlock',4],'New York':['🚕','took a cab after a subway delay',5]};
+const JOKES=['breathed in the Delhi pollution and got polluted! Their lungs filed a complaint and the doctor charged','got polluted by Delhi\'s smog, breathed it all in, and is now 40% smoke and 60% person','took one deep breath of Delhi pollution, got polluted, and paid for a free "air purifier" that is just a fan','breathed the Delhi pollution, coughed out a small cloud, and paid for a mask that was already grey'];
 const o=window.land;if(typeof o!=='function')return;
-window.land=function(){const p=cp(),pos=p.pos,cur=G.cur,r=o.apply(this,arguments);
- try{const s=S[pos],f=s&&s.t=='p'&&FEES[s.n];
-  if(f&&p.pos===pos&&!p.out&&G.own[pos]===cur){const a=Math.min(5,f[2]);L(f[0]+' '+p.n+' '+f[1]+': '+F(a));pay(p,a)}}catch(e){console.error(e)}
+window.land=function(){const p=cp(),pos=p.pos,r=o.apply(this,arguments);
+ try{const s=S[pos];
+  if(s&&s.n=='Delhi'&&p.pos===pos&&!p.out&&G.own[pos]>=0){L('😷 '+p.n+' '+JOKES[Math.random()*JOKES.length|0]+': pollution fee '+F(5));pay(p,5)}}catch(e){console.error(e)}
  return r};
 })();
 </script>
@@ -1717,7 +1803,7 @@ function apply(){const T=document.querySelector('#tl');if(!T)return;
  if(!held){T.classList.remove('findme');return}
  const k=who();if(k<0){T.classList.remove('findme');return}
  const e=document.querySelector('#pw'+k);if(!e){T.classList.remove('findme');return}
- e.classList.add('me');e.dataset.n='📍 '+G.ps[k].n+(G.ps[k].pos===11&&G.ps[k].j?' (in prison)':'');
+ e.classList.add('me');e.dataset.n='📍 '+G.ps[k].n+(G.ps[k].pos===JI&&G.ps[k].j?' (in prison)':'');
  const q=document.querySelector('#b .sq[data-i="'+G.ps[k].pos+'"]');if(q)q.classList.add('sqf');
  T.classList.add('findme')}
 function on(){if(held)return;held=true;apply()}
@@ -1758,8 +1844,11 @@ function why(g,id){const p=G.ps[g.p],c=CG[id],H=houseP(g);if(p.m<c.st)return 'Ne
 {const lx=window.landX;window.landX=function(){const i=cp().pos;let m=null;if(S[i]&&S[i].t=='cas'){m=G.mg[i];G.mg[i]=true}try{return lx.apply(this,arguments)}finally{if(m!==null)G.mg[i]=m}}}
 {const o=window.land;window.land=function(){const p=cp(),pos=p.pos,r=o.apply(this,arguments);
  try{if(S[pos].t=='cas'&&p.pos===pos&&!p.out&&G.win==null&&!G.cg){
-  if(p.m<20){L('🎰 '+p.n+' cannot afford the casino tables')}
-  else{const ow=casOwner();G.cg={p:G.cur,h:ow>=0&&ow!==G.cur?ow:-1,stage:'menu',t:Date.now()};L('🎰 '+p.n+' walked into the casino'+(G.cg.h>=0?' (house: '+G.ps[G.cg.h].n+')':' (house: the bank)'))}}}catch(e){console.error(e)}
+  const ow=casOwner();
+  if(ow<0)L('🎰 The casino has no owner, so the tables are closed. Buy it to become the house!');
+  else if(ow===G.cur)L('🎰 '+p.n+' owns the casino and cannot gamble against themselves');
+  else if(p.m<20){L('🎰 '+p.n+' cannot afford the casino tables')}
+  else{G.cg={p:G.cur,h:ow,stage:'menu',t:Date.now()};L('🎰 '+p.n+' walked into the casino'+(G.cg.h>=0?' (house: '+G.ps[G.cg.h].n+')':' (house: the bank)'))}}}catch(e){console.error(e)}
  return r}}
 {const o=window.next;window.next=function(){if(G&&G.cg){if(typeof toast=='function')toast('Finish at the casino first');return}return o.apply(this,arguments)}}
 /* ---------- host-side game logic ---------- */
@@ -1958,7 +2047,7 @@ IC.air=SVG('<g transform="rotate(-35 12 12)"><path d="M12 1.5c1.1 0 1.9 1.2 1.9 
 const AIR=()=>S.findIndex(s=>s.t=='air');
 function flyOk(){return !!(G&&G.ps&&G.win==null&&!G.au&&!G.busy&&!G.cg&&G.air===G.cur&&!cp().out&&!cp().j&&cp().pos===AIR()&&(G.ph=='end'||G.ph=='roll'))}
 /* destinations stop before Start */
-const flyList=()=>Array.from({length:FLY_MAX},(_,i)=>i+1).filter(n=>AIR()+n<S.length).map(n=>({n,i:AIR()+n,c:n*FLY_RATE})).filter(x=>S[x.i].t=='p');
+const flyList=()=>Array.from({length:FLY_MAX},(_,i)=>i+1).filter(n=>AIR()+n<S.length).map(n=>({n,i:AIR()+n,c:n*FLY_RATE})).filter(x=>['p','r','u'].includes(S[x.i].t));
 function flyNo(){const e=$('#fly');if(e)e.remove()}
 function flyAsk(){if(!flyOk()||(ROOM&&ME!==G.cur))return;let e=$('#fly');if(!e){e=document.createElement('div');e.id='fly';document.body.appendChild(e)}
  const p=cp();e.innerHTML=`<div class=pzb><b>✈️ International Airport</b><div class=pzn>${F(FLY_RATE)} per square, paid to the bank · You have ${F(p.m)}</div><div class=flyl>`+flyList().map(x=>{const s=S[x.i],o=G.own[x.i];return `<button class=flyb ${p.m<x.c?'disabled':''} onclick="flyDo(${x.n})"><span>${s.t=='cc'?'Treasure':s.t=='ch'?'Surprise':s.n}<small>${x.n} square${x.n>1?'s':''}${BUY(s.t)?' · '+(o<0?'unowned':o===G.cur?'yours':'owner: '+pzE(G.ps[o].n)):''}</small></span><b>${F(x.c)}</b></button>`}).join('')+'</div><button class="btn g" onclick=flyNo()>Close</button></div>'}
